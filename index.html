@@ -751,7 +751,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 </div></form></div>
 <div>
 <div class="cic gl"><span style="color:var(--g);font-size:1.1rem;flex-shrink:0">📞</span><div><h4>Call</h4><p><a href="tel:4044083317">404.408.3317</a></p></div></div>
-<div class="cic gl"><span style="color:var(--g);font-size:1.1rem;flex-shrink:0">📧</span><div><h4>Email</h4><p><a href="/cdn-cgi/l/email-protection#4132202d243201242f253433202f2224222e2f3533202235282f266f222e2c"><span class="__cf_email__" data-cfemail="2350424f465063464d475651424d4046404c4d57514240574a4d440d404c4e">[email&#160;protected]</span></a></p></div></div>
+<div class="cic gl"><span style="color:var(--g);font-size:1.1rem;flex-shrink:0">📧</span><div><h4>Email</h4><p><a href="mailto:sales@endurancecontracting.com">sales@endurancecontracting.com</a></p></div></div>
 <div class="cic gl"><span style="color:var(--g);font-size:1.1rem;flex-shrink:0">📍</span><div><h4>Service Area</h4><p>All of Metro Atlanta & beyond — 20+ cities served</p></div></div>
 <div class="cic gl"><span style="color:var(--g);font-size:1.1rem;flex-shrink:0">🕐</span><div><h4>Hours</h4><p>Mon–Fri: 7AM–7PM · Sat: 8AM–4PM<br><strong style="color:var(--g)">24/7 Storm Response</strong></p></div></div>
 </div>
@@ -761,7 +761,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <!-- FOOTER -->
 <footer class="ft"><div class="mx">
 <div class="ftg">
-<div><div class="nlogo" style="font-size:1.3rem">ENDURANCE<small>Contracting</small></div><p style="color:rgba(255,255,255,.35);font-size:.85rem;margin-top:12px;line-height:1.6">Elite roofing across Metro Atlanta. BBB A+ Rated. The discipline of endurance sports meets the precision of professional roofing.</p><p style="margin-top:10px"><a href="tel:4044083317" style="color:var(--g)">404.408.3317</a> · <a href="/cdn-cgi/l/email-protection#14677578716754717a706166757a7771777b7a60667577607d7a733a777b79" style="color:var(--g)"><span class="__cf_email__" data-cfemail="aeddcfc2cbddeecbc0cadbdccfc0cdcbcdc1c0dadccfcddac7c0c980cdc1c3">[email&#160;protected]</span></a></p></div>
+<div><div class="nlogo" style="font-size:1.3rem">ENDURANCE<small>Contracting</small></div><p style="color:rgba(255,255,255,.35);font-size:.85rem;margin-top:12px;line-height:1.6">Elite roofing across Metro Atlanta. BBB A+ Rated. The discipline of endurance sports meets the precision of professional roofing.</p><p style="margin-top:10px"><a href="tel:4044083317" style="color:var(--g)">404.408.3317</a> · <a href="mailto:sales@endurancecontracting.com" style="color:var(--g)">sales@endurancecontracting.com</a></p></div>
 <div><h4>Navigation</h4><ul class="ftl"><li><a href="#why">Why Endurance</a></li><li><a href="#process">Our Process</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#estimator">Instant Estimate</a></li><li><a href="#team">Team</a></li></ul></div>
 <div><h4>Services</h4><ul class="ftl"><li><a href="#contact">Residential</a></li><li><a href="#commercial">Commercial</a></li><li><a href="#storm">Storm Damage</a></li><li><a href="#upload">Assessment</a></li><li><a href="#contact">Gutters</a></li></ul></div>
 <div><h4>Resources</h4><ul class="ftl"><li><a href="#education">Guides</a></li><li><a href="#storm">Storm Protocol</a></li><li><a href="#programs">GA Programs</a></li><li><a href="#brochure">Free Playbook</a></li><li><a href="#faq">FAQ</a></li></ul></div>
@@ -784,7 +784,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div class="lms" id="lMs"></div>
 <div class="lia"><input type="text" class="lin" id="lIn" placeholder="Ask about roofing..." onkeypress="if(event.key==='Enter')sM()"><button class="ls" onclick="sM()">➤</button></div>
 </div>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // ===== HERO COLLAGE CROSSFADE =====
 (function(){
   var panel = document.getElementById('heroCollage');
@@ -962,4 +962,9 @@ estData.address=document.getElementById('estAddr').value;
 if(!estData.name||!estData.phone){alert('Please enter your name and phone number.');return}
 document.getElementById('estS4').style.display='none';
 document.getElementById('estResult').style.display='block';
-document.getElementById('estSummary').textContent=`${estD
+document.getElementById('estSummary').textContent=`${estData.step1||''} · ${estData.step2||''} · ${estData.step3||''}. Buddy will call you within 24 hours with a detailed quote.`;
+tA({...estData,src:'estimator'});
+}
+</script>
+</body>
+</html>
