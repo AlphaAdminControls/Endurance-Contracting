@@ -805,7 +805,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 window.addEventListener('scroll',()=>document.getElementById('nv').classList.toggle('sc',scrollY>50));
 
 // ===== REVEAL =====
-const ro=new IntersectionObserver(e=>e.forEach((x,i)=>{if(x.isIntersecting){setTimeout(()=>x.target.classList.add('vis'),i*60);ro.unobserve(x.target)}}),{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+const ro=new IntersectionObserver(e=>e.forEach((x,i)=>{if(x.isIntersecting){setTimeout(()=>x.target.classList.add('vis'),i*60);ro.unobserve(x.target)}}),{threshold:.06,rootMargin:'600px 0px 600px 0px'});
 document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-s').forEach(e=>ro.observe(e));
 
 // ===== CARD GLOW FOLLOW =====
