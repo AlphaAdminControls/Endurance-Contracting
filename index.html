@@ -353,7 +353,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
 /* RESPONSIVE */
 @media(max-width:1024px){.ftg{grid-template-columns:1fr 1fr}.ctg,.compg,.bri,.est-inner{grid-template-columns:1fr}.bf{grid-template-columns:1fr}.pstep{grid-template-columns:1fr;gap:24px}.pstep::before{position:relative;left:0;transform:none;margin:0 auto 20px}.vid-grid{grid-template-columns:1fr}.hero-split{grid-template-columns:1fr}.hero-collage-panel{display:none}.hero-vid-panel::after{background:linear-gradient(180deg,rgba(10,10,10,.3) 0%,rgba(10,10,10,.7) 100%)}}
-@media(max-width:768px){.nl,.nc .btn{display:none}.nmb{display:flex}.hstats{grid-template-columns:repeat(2,1fr);gap:12px}.ftg{grid-template-columns:1fr;gap:24px}.lw{width:calc(100% - 32px);right:16px;bottom:86px}.eg{grid-template-columns:1fr}.pline::before{left:36px}section{padding:80px 0}.pstep{grid-template-columns:1fr}.cg{grid-template-columns:1fr}}
+@media(max-width:768px){#stormGrid,#uploadGrid{grid-template-columns:1fr!important}#stormGrid>div:last-child{display:none}.nl,.nc .btn{display:none}.nmb{display:flex}.hstats{grid-template-columns:repeat(2,1fr);gap:12px}.ftg{grid-template-columns:1fr;gap:24px}.lw{width:calc(100% - 32px);right:16px;bottom:86px}.eg{grid-template-columns:1fr}.pline::before{left:36px}section{padding:80px 0}.pstep{grid-template-columns:1fr}.cg{grid-template-columns:1fr}}
 @media(max-width:480px){.ha{flex-direction:column}.ha .btn{width:100%;justify-content:center}.cg{grid-template-columns:1fr}.gg{grid-template-columns:1fr 1fr;gap:8px}.hstats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -434,11 +434,13 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div class="tag">Instant Roof Estimate</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">Get Your Estimate<br><span class="g">In 60 Seconds.</span></h2>
 <p style="color:rgba(255,255,255,.5);font-size:1rem;line-height:1.7;margin-top:16px;max-width:480px">Answer a few quick questions about your roof and get a ballpark estimate instantly. No waiting, no pressure — just transparent pricing from Team Endurance.</p>
-<div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
+<div style="margin-top:24px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;position:relative;margin-bottom:20px"><img src="/images/residential/586619416_10236453756700619_3220502565265315857_n.jpg" alt="Endurance roofing project" loading="lazy" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),transparent 50%)"></div><div style="position:absolute;bottom:12px;left:14px;font-family:Oswald,sans-serif;font-size:.75rem;color:var(--g);letter-spacing:.1em;text-transform:uppercase">Metro Atlanta · Residential Roof Replacement</div></div>
+<div style="display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;gap:10px;color:rgba(255,255,255,.45);font-size:.88rem;align-items:center">✓ Based on Georgia market rates</div>
 <div style="display:flex;gap:10px;color:rgba(255,255,255,.45);font-size:.88rem;align-items:center">✓ Multiple material options</div>
 <div style="display:flex;gap:10px;color:rgba(255,255,255,.45);font-size:.88rem;align-items:center">✓ Buddy follows up personally</div>
 <div style="display:flex;gap:10px;color:rgba(255,255,255,.45);font-size:.88rem;align-items:center">✓ No commitment required</div>
+</div>
 </div>
 </div>
 <div class="est-form rv-r" id="estForm">
@@ -518,10 +520,10 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div style="text-align:center" class="rv"><div class="tag" style="justify-content:center">The Endurance Method</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">Your Project.<br><span class="g">Mile by Mile.</span></h2></div>
 <div class="pline">
-<div class="pstep rv" data-step="01"><div class="pcontent"><h3>Forensic Inspection</h3><p>Decking, ventilation, flashing, hidden damage. 12+ angle photo documentation. Timestamped and geo-tagged. You see exactly what we see.</p></div><div class="pvisual"><img src="/images/storm/543416369_10235340266784067_5476618426644995247_n.jpg" alt="Forensic roof inspection — storm damage documentation" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div></div>
-<div class="pstep rv" data-step="02"><div class="pcontent"><h3>Transparent Estimate</h3><p>Measured by satellite. Materials by SKU. Labor by task. Permits, disposal, everything itemized. You know where every dollar goes.</p></div><div class="pvisual"><img src="/images/before-after/552723962_122104814265015515_8617875666099408967_n.jpg" alt="Detailed roofing estimate — before and after documentation" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div></div>
-<div class="pstep rv" data-step="03"><div class="pcontent"><h3>Build Day</h3><p>Crew arrives on schedule. Automated daily updates to your phone. Hidden damage? You get photos and options before we continue.</p></div><div class="pvisual"><img src="/images/team/Team%20on%20the%20roof.jpg" alt="Endurance crew on the job — build day in progress" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div></div>
-<div class="pstep rv" data-step="04"><div class="pcontent"><h3>Lifetime Archive</h3><p>Complete digital package: every photo, receipt, warranty, spec. Annual courtesy inspections. Your roof has a team for life.</p></div><div class="pvisual"><img src="/images/residential/580832527_122113162011015515_4711808751308510675_n.jpg" alt="Completed roof — lifetime archive and warranty documentation" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div></div>
+<div class="pstep rv" data-step="01"><div class="pcontent"><h3>Forensic Inspection</h3><p>Decking, ventilation, flashing, hidden damage. 12+ angle photo documentation. Timestamped and geo-tagged. You see exactly what we see.</p></div><div class="pvisual"><img src="/images/storm/543416369_10235340266784067_5476618426644995247_n.jpg" alt="Forensic roof inspection" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:16px"></div></div>
+<div class="pstep rv" data-step="02"><div class="pcontent"><h3>Transparent Estimate</h3><p>Measured by satellite. Materials by SKU. Labor by task. Permits, disposal, everything itemized. You know where every dollar goes.</p></div><div class="pvisual"><img src="/images/before-after/552723962_122104814265015515_8617875666099408967_n.jpg" alt="Transparent roofing estimate" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:16px"></div></div>
+<div class="pstep rv" data-step="03"><div class="pcontent"><h3>Build Day</h3><p>Crew arrives on schedule. Automated daily updates to your phone. Hidden damage? You get photos and options before we continue.</p></div><div class="pvisual"><img src="/images/team/Team%20on%20the%20roof.jpg" alt="Build day crew on roof" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:16px"></div></div>
+<div class="pstep rv" data-step="04"><div class="pcontent"><h3>Lifetime Archive</h3><p>Complete digital package: every photo, receipt, warranty, spec. Annual courtesy inspections. Your roof has a team for life.</p></div><div class="pvisual"><img src="/images/residential/580832527_122113162011015515_4711808751308510675_n.jpg" alt="Completed roof lifetime archive" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:16px"></div></div>
 </div>
 </div></section>
 
@@ -529,7 +531,12 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <section class="sec-d" id="gallery"><div class="mx">
 <div style="text-align:center" class="rv"><div class="tag" style="justify-content:center">Our Work</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">The Scoreboard<br><span class="g">Doesn't Lie.</span></h2>
-<p style="color:rgba(255,255,255,.35);font-size:.95rem;margin-top:12px">42 residential · 25 commercial · 31 before/after · 13 gutters · 8 storm · 8 buddy the racer · 25 team</p>
+<p style="color:rgba(255,255,255,.35);font-size:.95rem;margin-top:12px">152 photos · residential · commercial · before &amp; after · gutters · storm · team</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px;border-radius:16px;overflow:hidden" class="rv">
+<img src="/images/residential/587890908_10236442136290116_2414873517813525534_n.jpg" alt="Residential roofing Atlanta" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+<img src="/images/commercial/573081466_122111812959015515_4934362862776822994_n.jpg" alt="Commercial roofing Atlanta" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+<img src="/images/before-after/565737401_10236018279173953_5569153817991637464_n.jpg" alt="Before and after roofing" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
 </div>
 <div class="gtabs rv" id="gtabs"></div>
 <div class="gg" id="gGrid"></div>
@@ -543,7 +550,6 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div class="vid-card rv" style="position:relative"><video src="/videos/WhatsApp%20Video%202026-02-19%20at%202.52.16%20PM.mp4" poster="" preload="metadata" playsinline style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0" id="v1"></video><div class="vid-play" onclick="playVid('v1',this)" style="position:relative;z-index:2"></div><div class="vid-label">Drone Flyover — Lakeside Property</div></div>
 <div class="vid-card rv" style="position:relative"><video src="/videos/WhatsApp%20Video%202026-02-19%20at%202.52.41%20PM.mp4" poster="" preload="metadata" playsinline style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0" id="v2"></video><div class="vid-play" onclick="playVid('v2',this)" style="position:relative;z-index:2"></div><div class="vid-label">Drone Flyover — Shingle Detail</div></div>
 </div>
-<p style="text-align:center;margin-top:16px;color:rgba(255,255,255,.2);font-size:.78rem">Drone footage of completed Endurance roofing projects</p>
 </div></section>
 
 <!-- SOCIAL FEED -->
@@ -551,14 +557,6 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div style="text-align:center" class="rv"><div class="tag" style="justify-content:center">Live from the Field</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">Follow the Build.<br><span class="g">Real Time.</span></h2>
 <p style="color:rgba(255,255,255,.35);font-size:.95rem;margin-top:12px;max-width:520px;margin-left:auto;margin-right:auto">Buddy posts daily from active job sites. See the work as it happens — straight from the roof to your screen.</p>
-</div>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:28px;border-radius:16px;overflow:hidden">
-<img src="/images/team/566216137_10236042149130687_2908403177578156677_n.jpg" alt="Endurance crew on job site" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover">
-<img src="/images/residential/587890908_10236442136290116_2414873517813525534_n.jpg" alt="Residential roof project" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover">
-<img src="/images/team/578065638_10236276034657679_3189485254420663943_n.jpg" alt="Team in the field" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover">
-<img src="/images/before-after/589525845_122114216895015515_2689917261197842900_n.jpg" alt="Before and after roofing project" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover">
-</div>
-<div style="text-align:center">
 </div>
 <div style="display:flex;gap:16px;justify-content:center;margin:28px 0 20px;flex-wrap:wrap">
 <a href="https://www.facebook.com/people/Endurance-Contracting/61580465472208/" target="_blank" rel="noopener" class="btn btn-o" style="padding:10px 24px;font-size:.85rem">📘 Follow on Facebook</a>
@@ -591,7 +589,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div style="width:36px;height:36px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:var(--b)">EC</div>
 <div><div style="font-size:.85rem;font-weight:600">Endurance Contracting</div><div style="font-size:.7rem;color:rgba(255,255,255,.3)">2h ago · Instagram</div></div>
 </div>
-<div style="aspect-ratio:4/3;border-radius:10px;overflow:hidden;margin-bottom:12px"><img src="/images/storm/56 Tree down - Roof inspection - Water stains on ceiling.jpg" alt="Storm inspection Alpharetta" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="aspect-ratio:4/3;border-radius:10px;overflow:hidden;margin-bottom:12px"><img src="/images/storm/545809742_10235340267304080_7510976064980886024_n.jpg" alt="Storm inspection Alpharetta" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
 <p style="font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.55">"Storm season prep in Alpharetta today. Full forensic inspection — 12 angles, every flashing point documented. This is what separates us."</p>
 <div style="display:flex;gap:16px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.04);font-size:.75rem;color:rgba(255,255,255,.3)"><span>❤️ 31</span><span>💬 5</span><span>↗️ Share</span></div>
 </div>
@@ -600,7 +598,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div style="width:36px;height:36px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:var(--b)">EC</div>
 <div><div style="font-size:.85rem;font-weight:600">Endurance Contracting</div><div style="font-size:.7rem;color:rgba(255,255,255,.3)">Yesterday · Facebook</div></div>
 </div>
-<div style="aspect-ratio:4/3;border-radius:10px;overflow:hidden;margin-bottom:12px"><img src="/images/buddy-the-racer/570327368_10236085137285364_8989943060156506328_n.jpg" alt="Buddy on his training ride" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="aspect-ratio:4/3;border-radius:10px;overflow:hidden;margin-bottom:12px"><img src="/images/buddy-the-racer/570327368_10236085137285364_8989943060156506328_n.jpg" alt="Buddy on training ride" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
 <p style="font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.55">"Early morning ride before heading to the job site. Same discipline, different arena. Mile 47 — still pushing."</p>
 <div style="display:flex;gap:16px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.04);font-size:.75rem;color:rgba(255,255,255,.3)"><span>❤️ 52</span><span>💬 12</span><span>↗️ Share</span></div>
 </div>
@@ -614,8 +612,17 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
 <!-- UPLOAD -->
 <section class="sec-d" id="upload"><div class="mx">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start" id="uploadGrid">
+<div>
 <div class="rv"><div class="tag">Damage Assessment</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">Upload Photos.<br><span class="g">Buddy Reviews Personally.</span></h2></div>
+<p style="color:rgba(255,255,255,.45);font-size:.9rem;line-height:1.7;margin-top:14px">Snap a photo of your roof, gutters, or ceiling and send it straight to Buddy. He personally reviews every submission within 24 hours.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;border-radius:14px;overflow:hidden">
+<img src="/images/storm/543416369_10235340266784067_5476618426644995247_n.jpg" alt="Storm damage documentation" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+<img src="/images/before-after/583245779_122113162005015515_297998529132303567_n.jpg" alt="Before and after roof repair" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+</div>
+</div>
+<div>
 <div class="uz rv" onclick="document.getElementById('fI').click()">
 <div style="font-size:3rem;margin-bottom:8px">📤</div>
 <h3 style="font-family:'Oswald',sans-serif;font-size:1.4rem;text-transform:uppercase;letter-spacing:.04em">Drag Photos Here or Tap to Upload</h3>
@@ -631,13 +638,16 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 </div>
 <button class="btn btn-g" style="margin-top:16px" onclick="sU()">Submit for Buddy's Review →</button>
 </div>
+</div>
+</div>
 </div></section>
 
 <!-- STORM -->
 <section class="sec-b" id="storm"><div class="mx">
 <div class="rv"><div class="tag">Storm Protocol</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">When the Storm Hits,<br><span class="g">Don't Panic. Prepare.</span></h2></div>
-<div class="storm-box gl rv">
+<div style="display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start" id="stormGrid">
+<div class="storm-box gl" style="margin-top:0">
 <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;color:var(--g);margin-bottom:16px;text-transform:uppercase;letter-spacing:.04em">⚡ The Endurance Storm Protocol</h3>
 <div class="storm-item"><span style="color:var(--g);flex-shrink:0;font-weight:700">01</span><span><strong>Don't touch debris.</strong> Moving it before documentation gives insurance ammunition to deny your claim.</span></div>
 <div class="storm-item"><span style="color:var(--g);flex-shrink:0;font-weight:700">02</span><span><strong>Call Endurance first.</strong> We photograph everything with timestamped, geo-tagged evidence BEFORE cleanup.</span></div>
@@ -646,6 +656,11 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div class="storm-item"><span style="color:var(--g);flex-shrink:0;font-weight:700">05</span><span><strong>Documentation wins.</strong> $8K denials turned into $34K+ approvals. Same damage — better documentation.</span></div>
 <div style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap"><a href="tel:4044083317" class="btn btn-g">🚨 Emergency: 404.408.3317</a><a href="#upload" class="btn btn-o">📸 Upload Damage Photos</a></div>
 </div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<img src="/images/storm/New%20Project%20high%20winds%20and%20rain%20blew%20through%20overnight.%201.jpg" alt="Storm damage tree on roof" loading="lazy" style="width:100%;height:195px;object-fit:cover;border-radius:14px">
+<img src="/images/storm/high%20winds%20and%20rain%20blew%20through%20overnight.%202.jpg" alt="Wind and hail roof damage" loading="lazy" style="width:100%;height:195px;object-fit:cover;border-radius:14px">
+</div>
+</div>
 </div></section>
 
 <!-- EDUCATION -->
@@ -653,12 +668,12 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div style="text-align:center" class="rv"><div class="tag" style="justify-content:center">Education Library</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">Knowledge Is<br><span class="g">Your Best Protection.</span></h2></div>
 <div class="eg">
-<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background:linear-gradient(to bottom,rgba(10,10,10,.7),rgba(10,10,10,.85)),url('/images/residential/554805259_122105288973015515_3964162655815098819_n.jpg') center/cover no-repeat"><span class="etag">Maintenance</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">$1,500 in Prevention = 5+ Extra Years</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Annual inspections prevent major failures. The homeowner checklist.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Maintenance Checklist</h3><p>12-point seasonal inspection guide. Print & use twice a year.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
-<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background:linear-gradient(to bottom,rgba(10,10,10,.7),rgba(10,10,10,.85)),url('/images/before-after/565737401_10236018279173953_5569153817991637464_n.jpg') center/cover no-repeat"><span class="etag">Estimates</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">Read a Roofer's Quote Line by Line</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Spot red flags. Know where every dollar goes.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Estimate Guide</h3><p>Materials, labor, permits — know what you're paying for.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
-<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background:linear-gradient(to bottom,rgba(10,10,10,.7),rgba(10,10,10,.85)),url('/images/storm/high winds and rain blew through overnight. 2.jpg') center/cover no-repeat"><span class="etag">Damage</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">Spot Hidden Damage Before It Grows</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Water stains, granule loss, daylight through boards.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Damage Spotter</h3><p>Visual guide to the 10 signs your roof needs attention.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
-<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background:linear-gradient(to bottom,rgba(10,10,10,.7),rgba(10,10,10,.85)),url('/images/gutters/Gutters 2.jpg') center/cover no-repeat"><span class="etag">Technical</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">Attic Ventilation & Shingle Lifespan</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Poor ventilation voids warranties. The technical breakdown.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Ventilation Guide</h3><p>How improper airflow kills roofs early — and voids warranties.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
-<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background:linear-gradient(to bottom,rgba(10,10,10,.7),rgba(10,10,10,.85)),url('/images/storm/545809742_10235340267304080_7510976064980886024_n.jpg') center/cover no-repeat"><span class="etag">Insurance</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">After Storm Damage — Step by Step</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Protect your claim. Avoid costly mistakes.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Storm Protocol</h3><p>6-step insurance documentation guide. Critical for claims.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
-<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background:linear-gradient(to bottom,rgba(10,10,10,.7),rgba(10,10,10,.85)),url('/images/residential/586840090_10236382486518909_719410009175208534_n.jpg') center/cover no-repeat"><span class="etag">Warranties</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">Roofing Warranties Decoded</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Manufacturer vs. craftsmanship. What voids them.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Warranty Guide</h3><p>Know what's covered — and what voids your protection.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
+<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background-image:linear-gradient(to bottom,rgba(10,10,10,.65),rgba(10,10,10,.88)),url(/images/residential/554805259_122105288973015515_3964162655815098819_n.jpg);background-size:cover;background-position:center"><span class="etag">Maintenance</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">$1,500 in Prevention = 5+ Extra Years</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Annual inspections prevent major failures. The homeowner checklist.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Maintenance Checklist</h3><p>12-point seasonal inspection guide. Print & use twice a year.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
+<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background-image:linear-gradient(to bottom,rgba(10,10,10,.65),rgba(10,10,10,.88)),url(/images/before-after/565737401_10236018279173953_5569153817991637464_n.jpg);background-size:cover;background-position:center"><span class="etag">Estimates</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">Read a Roofer's Quote Line by Line</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Spot red flags. Know where every dollar goes.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Estimate Guide</h3><p>Materials, labor, permits — know what you're paying for.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
+<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background-image:linear-gradient(to bottom,rgba(10,10,10,.65),rgba(10,10,10,.88)),url(/images/storm/545809742_10235340267304080_7510976064980886024_n.jpg);background-size:cover;background-position:center"><span class="etag">Damage</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">Spot Hidden Damage Before It Grows</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Water stains, granule loss, daylight through boards.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Damage Spotter</h3><p>Visual guide to the 10 signs your roof needs attention.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
+<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background-image:linear-gradient(to bottom,rgba(10,10,10,.65),rgba(10,10,10,.88)),url(/images/gutters/65.jpg);background-size:cover;background-position:center"><span class="etag">Technical</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">Attic Ventilation & Shingle Lifespan</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Poor ventilation voids warranties. The technical breakdown.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Ventilation Guide</h3><p>How improper airflow kills roofs early — and voids warranties.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
+<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background-image:linear-gradient(to bottom,rgba(10,10,10,.65),rgba(10,10,10,.88)),url(/images/storm/543416369_10235340266784067_5476618426644995247_n.jpg);background-size:cover;background-position:center"><span class="etag">Insurance</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">After Storm Damage — Step by Step</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Protect your claim. Avoid costly mistakes.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Storm Protocol</h3><p>6-step insurance documentation guide. Critical for claims.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
+<div class="flip-card rv"><div class="flip-inner"><div class="flip-front gl" style="background-image:linear-gradient(to bottom,rgba(10,10,10,.65),rgba(10,10,10,.88)),url(/images/residential/586840090_10236382486518909_719410009175208534_n.jpg);background-size:cover;background-position:center"><span class="etag">Warranties</span><h3 style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em">Roofing Warranties Decoded</h3><p style="color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.6">Manufacturer vs. craftsmanship. What voids them.</p></div><div class="flip-back"><div class="pdf-icon">📄</div><h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--g);text-transform:uppercase">Warranty Guide</h3><p>Know what's covered — and what voids your protection.</p><a href="#brochure" class="btn btn-g" style="padding:10px 20px;font-size:.8rem">Download in Playbook</a></div></div></div>
 </div>
 </div></section>
 
@@ -667,12 +682,12 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div class="rv"><div class="tag">Financial Assistance</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">Georgia Homeowner<br><span class="g">Assistance Programs</span></h2></div>
 <div class="govg">
-<div class="govc gl rv"><div style="height:120px;margin:-26px -26px 16px;overflow:hidden;border-radius:20px 20px 0 0"><img src="/images/residential/565176999_122109840759015515_8903873143567720250_n.jpg" alt="USDA Section 504" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:.6"></div><h4>USDA Section 504</h4><div class="amt">Up to $50K</div><p>Loans for very-low-income rural homeowners. Grants for elderly 62+.</p></div>
-<div class="govc gl rv"><div style="height:120px;margin:-26px -26px 16px;overflow:hidden;border-radius:20px 20px 0 0"><img src="/images/residential/566380772_122109840711015515_5725443917125398844_n.jpg" alt="Gwinnett County Rehab" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:.6"></div><h4>Gwinnett County Rehab</h4><div class="amt">Up to $20K</div><p>0% interest deferred loan for income-qualified homeowners.</p></div>
-<div class="govc gl rv"><div style="height:120px;margin:-26px -26px 16px;overflow:hidden;border-radius:20px 20px 0 0"><img src="/images/residential/579399909_10236276034857684_4691247279524041229_n.jpg" alt="Fulton County HRP" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:.6"></div><h4>Fulton County HRP</h4><div class="amt">Varies</div><p>Roof, HVAC, electrical for eligible Atlanta/Fulton homeowners.</p></div>
-<div class="govc gl rv"><div style="height:120px;margin:-26px -26px 16px;overflow:hidden;border-radius:20px 20px 0 0"><img src="/images/before-after/583245779_122113162005015515_297998529132303567_n.jpg" alt="FHA 203(k)" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:.6"></div><h4>FHA 203(k)</h4><div class="amt">Up to $35K</div><p>Finance repairs into your mortgage through FHA lenders.</p></div>
-<div class="govc gl rv"><div style="height:120px;margin:-26px -26px 16px;overflow:hidden;border-radius:20px 20px 0 0"><img src="/images/storm/New Project high winds and rain blew through overnight. 1.jpg" alt="FEMA Disaster Aid" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:.6"></div><h4>FEMA Disaster Aid</h4><div class="amt">Emergency</div><p>Declared disaster zones unlock housing assistance + SBA loans.</p></div>
-<div class="govc gl rv"><div style="height:120px;margin:-26px -26px 16px;overflow:hidden;border-radius:20px 20px 0 0"><img src="/images/commercial/Commercial 1.jpg" alt="GA HB 511" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:.6"></div><h4>GA HB 511</h4><div class="amt">Tax Benefit</div><p>Tax deductions for catastrophe savings accounts.</p></div>
+<div class="govc gl rv"><h4>USDA Section 504</h4><div class="amt">Up to $50K</div><p>Loans for very-low-income rural homeowners. Grants for elderly 62+.</p></div>
+<div class="govc gl rv"><h4>Gwinnett County Rehab</h4><div class="amt">Up to $20K</div><p>0% interest deferred loan for income-qualified homeowners.</p></div>
+<div class="govc gl rv"><h4>Fulton County HRP</h4><div class="amt">Varies</div><p>Roof, HVAC, electrical for eligible Atlanta/Fulton homeowners.</p></div>
+<div class="govc gl rv"><h4>FHA 203(k)</h4><div class="amt">Up to $35K</div><p>Finance repairs into your mortgage through FHA lenders.</p></div>
+<div class="govc gl rv"><h4>FEMA Disaster Aid</h4><div class="amt">Emergency</div><p>Declared disaster zones unlock housing assistance + SBA loans.</p></div>
+<div class="govc gl rv"><h4>GA HB 511</h4><div class="amt">Tax Benefit</div><p>Tax deductions for catastrophe savings accounts.</p></div>
 </div>
 </div></section>
 
@@ -683,11 +698,11 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div class="tag">Free Download</div>
 <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);text-transform:uppercase;line-height:1;margin-bottom:14px">The Endurance<br><span class="g">Roofing Playbook</span></h2>
 <p style="color:rgba(255,255,255,.45);font-size:.92rem;line-height:1.65">The only guide you'll need before touching your roof. Storm prep, contractor red flags, insurance documentation secrets, and Georgia assistance programs — all in one playbook. Homeowners who read this save an average of <strong style="color:var(--g)">$4,000+</strong> on claims.</p>
-<div style="margin-top:18px;display:flex;flex-direction:column;gap:8px">
-<div style="color:rgba(255,255,255,.45);font-size:.85rem">✓ Storm response protocol</div>
-<div style="color:rgba(255,255,255,.45);font-size:.85rem">✓ Contractor checklist</div>
-<div style="color:rgba(255,255,255,.45);font-size:.85rem">✓ Insurance documentation tips</div>
-<div style="color:rgba(255,255,255,.45);font-size:.85rem">✓ Government assistance directory</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px">
+<div style="border-radius:10px;overflow:hidden;position:relative"><img src="/images/storm/high%20winds%20and%20rain%20blew%20through%20overnight.%202.jpg" alt="Storm protocol guide" loading="lazy" style="width:100%;height:80px;object-fit:cover;opacity:.75"><div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)"><span style="font-size:.72rem;color:white;font-weight:600">✓ Storm Protocol</span></div></div>
+<div style="border-radius:10px;overflow:hidden;position:relative"><img src="/images/residential/554241150_10235513080944313_61696519523104638_n.jpg" alt="Contractor checklist" loading="lazy" style="width:100%;height:80px;object-fit:cover;opacity:.75"><div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)"><span style="font-size:.72rem;color:white;font-weight:600">✓ Contractor Checklist</span></div></div>
+<div style="border-radius:10px;overflow:hidden;position:relative"><img src="/images/before-after/577794461_122112687579015515_2706557330647899224_n.jpg" alt="Insurance documentation" loading="lazy" style="width:100%;height:80px;object-fit:cover;opacity:.75"><div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)"><span style="font-size:.72rem;color:white;font-weight:600">✓ Insurance Docs</span></div></div>
+<div style="border-radius:10px;overflow:hidden;position:relative"><img src="/images/residential/565354210_122109840681015515_8748181609081815790_n.jpg" alt="GA assistance programs" loading="lazy" style="width:100%;height:80px;object-fit:cover;opacity:.75"><div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)"><span style="font-size:.72rem;color:white;font-weight:600">✓ GA Programs</span></div></div>
 </div></div>
 <div><div class="bf">
 <div><label class="fl">First Name</label><input type="text" class="fi" placeholder="John" id="bF"></div>
@@ -707,7 +722,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <p style="color:rgba(255,255,255,.35);font-size:1rem;margin-top:10px;font-style:italic">"Not the name on the back."</p></div>
 <div class="tg">
 <div class="tc gl rv"><div class="tci"><img src="/images/buddy-the-racer/570120547_10236085138605397_8686225910623604905_n.jpg" alt="Buddy Mixon" loading="lazy"></div><div class="tcf"><h3>Buddy Mixon</h3><div class="role">Owner · Lead Estimator · Endurance Athlete</div><p>"At mile 80, everyone has dropped out. That's where we live." The same grit that finishes 100-mile mountain bike races finishes your roof — on time, on budget, and documented.</p></div></div>
-<div class="tc gl rv"><div class="tci" style="position:relative"><img src="/images/team/Team%20on%20the%20roof.jpg" alt="Endurance Crew" loading="lazy"><div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g),transparent)"></div></div><div class="tcf"><h3>The Crew</h3><div class="role">Installers · PMs · Inspectors</div><p>Endurance isn't one person. It's installers who take pride in straight lines, PMs who track every detail, and inspectors who catch what others miss. Team sport.</p></div></div>
+<div class="tc gl rv"><div class="tci"><img src="/images/team/Team%20on%20the%20roof.jpg" alt="Endurance Crew" loading="lazy"></div><div class="tcf"><h3>The Crew</h3><div class="role">Installers · PMs · Inspectors</div><p>Endurance isn't one person. It's installers who take pride in straight lines, PMs who track every detail, and inspectors who catch what others miss. Team sport.</p></div></div>
 <div class="tc gl rv"><div class="tci" style="background:linear-gradient(135deg,rgba(184,151,90,.1),rgba(184,151,90,.03))"><div style="font-size:2.5rem;margin-bottom:4px">🤖</div><div style="font-size:.7rem;color:var(--g);font-weight:700;letter-spacing:.08em;text-transform:uppercase">AI-Powered</div></div><div class="tcf"><h3>Lia</h3><div class="role">AI Roofing Expert · 24/7</div><p>Questions at 2am? Lia's got answers. Storm damage protocol, insurance guidance, scheduling, estimates, government programs — she handles it so Buddy can focus on building.</p></div></div>
 </div>
 </div></section>
@@ -724,6 +739,12 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <section class="sec-b" id="commercial"><div class="mx">
 <div class="rv"><div class="tag">For Builders & GCs</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">The Sub That Doesn't<br><span class="g">Make You Chase.</span></h2></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:24px;border-radius:14px;overflow:hidden" class="rv">
+<img src="/images/commercial/574276440_122111812947015515_5453963137965680858_n.jpg" alt="Commercial roofing project" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+<img src="/images/commercial/580285608_122112948831015515_329803213725218535_n.jpg" alt="Commercial flat roof installation" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+<img src="/images/commercial/575179277_122112258513015515_5865088138475015976_n.jpg" alt="Commercial building roofing Georgia" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+<img src="/images/commercial/591740697_122115297999015515_413402666265405583_n.jpg" alt="Metal commercial roof" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+</div>
 <div class="cg" style="margin-top:36px">
 <div class="cd gl rv"><div class="ic">⏰</div><h3>On Time. Every Time.</h3><p>Scheduling systems eliminate the "where's the roofer?" calls that kill your timeline. Automated crew dispatch and daily progress reports.</p></div>
 <div class="cd gl rv"><div class="ic">📊</div><h3>Real-Time Project Visibility</h3><p>Your PM gets portal access. Materials, crews, inspections — visible without phone tag. No more chasing subs.</p></div>
@@ -758,6 +779,13 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div style="grid-column:1/-1"><button type="submit" class="btn btn-g" style="width:100%;justify-content:center">Submit — We'll Reach Out Within 24hrs →</button></div>
 </div></form></div>
 <div>
+<div style="border-radius:16px;overflow:hidden;margin-bottom:14px;position:relative">
+<img src="/images/buddy-the-racer/571187278_10236085138085384_4339494151964799554_n.jpg" alt="Buddy Mixon — Owner, Endurance Contracting" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:center top">
+<div style="position:absolute;bottom:0;left:0;right:0;padding:14px 18px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent)">
+<div style="font-family:Oswald,sans-serif;font-size:1rem;color:white;text-transform:uppercase;letter-spacing:.04em">Buddy Mixon</div>
+<div style="font-size:.72rem;color:var(--g);font-weight:700;text-transform:uppercase;letter-spacing:.08em">Owner · He Answers His Phone</div>
+</div>
+</div>
 <div class="cic gl"><span style="color:var(--g);font-size:1.1rem;flex-shrink:0">📞</span><div><h4>Call</h4><p><a href="tel:4044083317">404.408.3317</a></p></div></div>
 <div class="cic gl"><span style="color:var(--g);font-size:1.1rem;flex-shrink:0">📧</span><div><h4>Email</h4><p><a href="mailto:sales@endurancecontracting.com">sales@endurancecontracting.com</a></p></div></div>
 <div class="cic gl"><span style="color:var(--g);font-size:1.1rem;flex-shrink:0">📍</span><div><h4>Service Area</h4><p>All of Metro Atlanta & beyond — 20+ cities served</p></div></div>
