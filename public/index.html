@@ -90,16 +90,16 @@ nav.sc{background:rgba(10,10,10,.95);backdrop-filter:blur(24px);border-bottom:1p
 .hero-vid-label span{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--g);opacity:.8}
 
 /* Content — z-index above both panels, NO pseudo-element bleeding */
-.hc{position:relative;z-index:5;padding:140px 0 90px;max-width:660px}
+.hc{position:relative;z-index:5;padding:80px 0 0;max-width:660px}
 
 @keyframes float{0%,100%{transform:translateY(0) rotate(15deg)}50%{transform:translateY(-20px) rotate(20deg)}}
 .hero-geo{display:none}
 .hbadge{display:inline-flex;align-items:center;gap:10px;padding:10px 24px;border-radius:60px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.15);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);animation:fu .8s ease both}
-.ht{font-size:clamp(3rem,8vw,6rem);line-height:.95;margin-top:28px;font-weight:700;animation:fu .8s ease .15s both}
+.ht{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1;margin-top:12px;margin-bottom:16px;font-weight:700;animation:fu .8s ease .15s both}
 .hsub{font-size:1.1rem;color:rgba(255,255,255,.5);line-height:1.7;margin-top:24px;max-width:560px;font-weight:300;animation:fu .8s ease .3s both}
 .hq{margin-top:28px;padding:20px 24px;border-left:3px solid var(--g);background:rgba(184,151,90,.03);border-radius:0 16px 16px 0;animation:fu .8s ease .4s both}
 .hq p{font-style:italic;color:rgba(255,255,255,.45);font-size:.95rem;line-height:1.55}.hq cite{display:block;margin-top:8px;color:var(--g);font-size:.8rem;font-style:normal;font-weight:600}
-.ha{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;animation:fu .8s ease .5s both}
+.ha{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;margin-bottom:70px;animation:fu .8s ease .5s both}
 .hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;padding-top:36px;border-top:1px solid rgba(255,255,255,.04);animation:fu .8s ease .65s both}
 .hstat{text-align:center;padding:20px;border-radius:16px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);transition:var(--e)}
 .hstat:hover{border-color:rgba(184,151,90,.2);background:rgba(184,151,90,.04);transform:translateY(-4px)}
@@ -359,14 +359,11 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 /* ===== NETFLIX HERO ===== */
 .hero{position:relative;min-height:100vh;overflow:hidden;display:block}
 .hero-channels{position:relative;width:100%;height:100vh;min-height:600px;display:block}
-.hero-slide{position:absolute;top:0;left:0;right:0;bottom:52px;background-size:cover;background-position:center top;opacity:0;transition:opacity 1.2s cubic-bezier(.4,0,.2,1);display:flex;align-items:flex-start}
+.hero-slide{position:absolute;top:0;left:0;right:0;bottom:52px;background-size:cover;background-position:center center;opacity:0;transition:opacity 1.2s cubic-bezier(.4,0,.2,1);display:flex;align-items:flex-start}
 .hero-slide.active{opacity:1;z-index:1}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.1) 100%)}
-.hc{position:relative;z-index:2;padding:100px 0 40px;max-width:700px}
-.hbadge{display:inline-flex;align-items:center;gap:10px;padding:10px 24px;border-radius:60px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.15);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:20px}
-.ht{font-size:clamp(2.4rem,6vw,4.8rem);line-height:1;margin-bottom:20px;font-weight:700}
-.hsub{font-size:1.05rem;color:rgba(255,255,255,.55);line-height:1.7;max-width:560px;font-weight:300;margin-bottom:28px}
-.ha{display:flex;gap:14px;flex-wrap:wrap}
+.hbadge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:60px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.15);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:10px}
+.hsub{font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.6;max-width:540px;font-weight:300;margin-bottom:16px}
 .hero-tabs{position:absolute;bottom:0;left:0;right:0;z-index:10;display:flex;overflow-x:auto;padding:0 28px;scrollbar-width:none;background:rgba(0,0,0,.55);backdrop-filter:blur(8px)}
 .hero-tabs::-webkit-scrollbar{display:none}
 .hero-tab{flex-shrink:0;padding:14px 20px;font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5);cursor:pointer;border-top:3px solid transparent;transition:all .3s;white-space:nowrap}
@@ -375,7 +372,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 .hero-progress{position:absolute;bottom:49px;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:11}
 .hero-progress-bar{height:100%;background:var(--g);width:0%}
 @media(max-width:1024px){.hero-slide{background-position:center top}.hero-overlay{background:linear-gradient(to bottom,rgba(0,0,0,.2) 0%,rgba(0,0,0,.5) 100%)}}
-@media(max-width:768px){.hero-tab{font-size:.62rem;padding:12px 12px}.hc{padding:100px 0 160px}.ht{font-size:clamp(2rem,7vw,3.2rem)}}
+@media(max-width:768px){.hero-tab{font-size:.62rem;padding:12px 12px}.hc{padding:60px 0 0}.ht{font-size:clamp(1.6rem,5vw,2.6rem)}}
 </style>
 </head>
 <body>
