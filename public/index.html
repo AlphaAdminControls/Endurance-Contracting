@@ -358,23 +358,23 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
 /* ===== NETFLIX HERO ===== */
 .hero{position:relative;min-height:100vh;overflow:hidden;display:block}
-.hero-channels{position:relative;width:100%;height:100vh}
-.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s cubic-bezier(.4,0,.2,1);display:flex;align-items:center}
+.hero-channels{position:relative;width:100%;height:100vh;min-height:600px}
+.hero-slide{position:absolute;top:0;left:0;right:0;bottom:52px;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s cubic-bezier(.4,0,.2,1);display:flex;align-items:center}
 .hero-slide.active{opacity:1;z-index:1}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.85) 0%,rgba(10,10,10,.6) 55%,rgba(10,10,10,.3) 100%)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.1) 100%)}
 .hc{position:relative;z-index:2;padding:140px 0 180px;max-width:700px}
 .hbadge{display:inline-flex;align-items:center;gap:10px;padding:10px 24px;border-radius:60px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.15);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:20px}
 .ht{font-size:clamp(2.4rem,6vw,4.8rem);line-height:1;margin-bottom:20px;font-weight:700}
 .hsub{font-size:1.05rem;color:rgba(255,255,255,.55);line-height:1.7;max-width:560px;font-weight:300;margin-bottom:28px}
 .ha{display:flex;gap:14px;flex-wrap:wrap}
-.hero-tabs{position:absolute;bottom:0;left:0;right:0;z-index:10;display:flex;overflow-x:auto;padding:0 28px 0;scrollbar-width:none;background:linear-gradient(to top,rgba(0,0,0,.7),transparent)}
+.hero-tabs{position:absolute;bottom:0;left:0;right:0;z-index:10;display:flex;overflow-x:auto;padding:0 28px;scrollbar-width:none;background:rgba(0,0,0,.55);backdrop-filter:blur(8px)}
 .hero-tabs::-webkit-scrollbar{display:none}
-.hero-tab{flex-shrink:0;padding:16px 22px;font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.4);cursor:pointer;border-bottom:3px solid transparent;transition:all .3s;white-space:nowrap}
+.hero-tab{flex-shrink:0;padding:14px 20px;font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5);cursor:pointer;border-top:3px solid transparent;transition:all .3s;white-space:nowrap}
 .hero-tab:hover{color:rgba(255,255,255,.75)}
-.hero-tab.active{color:var(--g);border-bottom-color:var(--g)}
-.hero-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.06);z-index:11}
+.hero-tab.active{color:var(--g);border-top-color:var(--g)}
+.hero-progress{position:absolute;bottom:49px;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:11}
 .hero-progress-bar{height:100%;background:var(--g);width:0%}
-@media(max-width:1024px){.hero-slide{background-position:center top}.hero-overlay{background:linear-gradient(to bottom,rgba(10,10,10,.3) 0%,rgba(10,10,10,.85) 60%)}}
+@media(max-width:1024px){.hero-slide{background-position:center top}.hero-overlay{background:linear-gradient(to bottom,rgba(0,0,0,.2) 0%,rgba(0,0,0,.5) 100%)}}
 @media(max-width:768px){.hero-tab{font-size:.62rem;padding:12px 12px}.hc{padding:100px 0 160px}.ht{font-size:clamp(2rem,7vw,3.2rem)}}
 </style>
 </head>
@@ -412,7 +412,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
     </div>
   </div>
 
-  <div class="hero-slide" data-channel="storm" style="background-image:url('/images/website/buddy-residential-hero.jpg')">
+  <div class="hero-slide" data-channel="storm" style="background-image:url('/images/website/storm-damaged.jpg')">
     <div class="hero-overlay"></div>
     <div class="mx hc">
       <div class="hbadge">✓ Insurance-Grade Documentation · Public Adjuster Network</div>
@@ -598,10 +598,10 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div style="text-align:center" class="rv"><div class="tag" style="justify-content:center">The Endurance Method</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">Your Project.<br><span class="g">Mile by Mile.</span></h2></div>
 <div class="pline">
-<div class="pstep rv" data-step="01"><div class="pcontent"><h3>Forensic Inspection</h3><p>Decking, ventilation, flashing, hidden damage. 12+ angle photo documentation. Timestamped and geo-tagged. You see exactly what we see.</p></div><div class="pvisual"><span style="font-size:3rem">🔍</span></div></div>
-<div class="pstep rv" data-step="02"><div class="pcontent"><h3>Transparent Estimate</h3><p>Measured by satellite. Materials by SKU. Labor by task. Permits, disposal, everything itemized. You know where every dollar goes.</p></div><div class="pvisual"><span style="font-size:3rem">📊</span></div></div>
-<div class="pstep rv" data-step="03"><div class="pcontent"><h3>Build Day</h3><p>Crew arrives on schedule. Automated daily updates to your phone. Hidden damage? You get photos and options before we continue.</p></div><div class="pvisual"><span style="font-size:3rem">🔨</span></div></div>
-<div class="pstep rv" data-step="04"><div class="pcontent"><h3>Lifetime Archive</h3><p>Complete digital package: every photo, receipt, warranty, spec. Annual courtesy inspections. Your roof has a team for life.</p></div><div class="pvisual"><span style="font-size:3rem">♾️</span></div></div>
+<div class="pstep rv" data-step="01"><div class="pcontent"><h3>Forensic Inspection</h3><p>Decking, ventilation, flashing, hidden damage. 12+ angle photo documentation. Timestamped and geo-tagged. You see exactly what we see.</p></div><div class="pvisual"><img src="/images/website/forensic-inspection-website.png" alt="Forensic Inspection" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div></div>
+<div class="pstep rv" data-step="02"><div class="pcontent"><h3>Transparent Estimate</h3><p>Measured by satellite. Materials by SKU. Labor by task. Permits, disposal, everything itemized. You know where every dollar goes.</p></div><div class="pvisual"><img src="/images/website/transparent-estimate.png" alt="Transparent Estimate" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div></div>
+<div class="pstep rv" data-step="03"><div class="pcontent"><h3>Build Day</h3><p>Crew arrives on schedule. Automated daily updates to your phone. Hidden damage? You get photos and options before we continue.</p></div><div class="pvisual"><img src="/images/website/build-day.png" alt="Build Day" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div></div>
+<div class="pstep rv" data-step="04"><div class="pcontent"><h3>Lifetime Archive</h3><p>Complete digital package: every photo, receipt, warranty, spec. Annual courtesy inspections. Your roof has a team for life.</p></div><div class="pvisual"><img src="/images/website/lifetime-archive.png" alt="Lifetime Archive" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div></div>
 </div>
 </div></section>
 
