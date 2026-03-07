@@ -64,7 +64,7 @@ nav.sc{background:rgba(10,10,10,.95);backdrop-filter:blur(24px);border-bottom:1p
 .hero{position:relative;height:100vh;min-height:600px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:background-image 0s}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.75) 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.2) 100%)}
-.hero-content{position:relative;z-index:5;height:calc(100vh - 52px);min-height:548px;display:flex;align-items:center;padding-top:40px}
+.hero-content{position:relative;z-index:5;height:calc(100vh - 52px);min-height:548px;display:flex;align-items:center;padding-top:40px;pointer-events:none}.hero-content *{pointer-events:auto}
 .hc{max-width:660px}
 .ht{font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;margin-bottom:16px}
 .hsub{color:rgba(255,255,255,.65);font-size:1rem;line-height:1.7;margin-bottom:28px;max-width:520px}
@@ -386,24 +386,21 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div class="hero-tabs" id="heroTabs">
   <div class="hero-tab active" data-idx="0">🏠 Residential</div>
   <div class="hero-tab" data-idx="1">🏢 Commercial</div>
-  <div class="hero-tab" data-idx="2">⚡ Storm & Insurance</div>
+  <div class="hero-tab" data-idx="2">⚡ Storm &amp; Insurance</div>
   <div class="hero-tab" data-idx="3">🔨 New Construction</div>
   <div class="hero-tab" data-idx="4">💧 Gutters</div>
-  <div class="hero-tab" data-idx="5">⛪ Church & Worship</div>
+  <div class="hero-tab" data-idx="5">🖌️ Drywall &amp; Paint</div>
+  <div class="hero-tab" data-idx="6">🔍 Free Inspection</div>
+  <div class="hero-tab" data-idx="7">⛪ Church &amp; Worship</div>
 </div>
 <div class="hero-progress" id="heroProgress"><div class="hero-progress-bar" id="heroProgressBar"></div></div>
 </section>
 
-<!-- TRUST BAR -->
-<div style="background:var(--b);border-top:1px solid rgba(184,151,90,.1);border-bottom:1px solid rgba(184,151,90,.1);padding:14px 0;overflow:hidden">
-<div style="display:flex;gap:48px;justify-content:center;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:0 28px">
-<span style="color:rgba(255,255,255,.5);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px"><span style="color:var(--g)">✓</span> BBB A+ Rated</span>
-<span style="color:rgba(255,255,255,.5);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px"><span style="color:var(--g)">✓</span> Metro Atlanta &amp; Beyond</span>
-<span style="color:rgba(255,255,255,.5);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px"><span style="color:var(--g)">✓</span> 100% Referral Driven</span>
-<span style="color:rgba(255,255,255,.5);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px"><span style="color:var(--g)">✓</span> 24/7 Storm Response</span>
-<span style="color:rgba(255,255,255,.5);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px"><span style="color:var(--g)">✓</span> Enterprise-Grade Systems</span>
-<span style="color:rgba(255,255,255,.5);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px"><span style="color:var(--g)">✓</span> Endurance Athlete-Led</span>
-</div>
+<!-- TRUST MARQUEE -->
+<div style="background:var(--b);border-top:1px solid rgba(184,151,90,.15);border-bottom:1px solid rgba(184,151,90,.15);padding:0;overflow:hidden;position:relative">
+  <div style="position:absolute;left:0;top:0;bottom:0;width:60px;background:linear-gradient(to right,var(--b),transparent);z-index:2;pointer-events:none"></div>
+  <div style="position:absolute;right:0;top:0;bottom:0;width:60px;background:linear-gradient(to left,var(--b),transparent);z-index:2;pointer-events:none"></div>
+  <div id="mtrack" style="display:flex;gap:0;white-space:nowrap;animation:marquee 28s linear infinite;padding:13px 0"></div>
 </div>
 
 <!-- WHY -->
@@ -724,9 +721,9 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
   <div class="seg-card" onclick="showGallery('residential',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
     <img src="/images/residential/48.jpg" alt="Residential Roofing" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%)"></div>
-    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase">42 Projects</div>
-    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
+    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">42 Projects</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
       <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Residential</h3>
       <p style="color:rgba(255,255,255,.55);font-size:.78rem;line-height:1.5">From first shingle to final inspection — see how we protect Atlanta homes. →</p>
     </div>
@@ -734,9 +731,9 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
   <div class="seg-card" onclick="showGallery('commercial',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
     <img src="/images/commercial/54.jpg" alt="Commercial Roofing" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%)"></div>
-    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase">25 Projects</div>
-    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
+    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">25 Projects</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
       <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Commercial</h3>
       <p style="color:rgba(255,255,255,.55);font-size:.78rem;line-height:1.5">Churches, warehouses, retail — enterprise-grade on every build. →</p>
     </div>
@@ -744,9 +741,9 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
   <div class="seg-card" onclick="showGallery('before-after',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
     <img src="/images/before-after/50.jpg" alt="Before and After" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%)"></div>
-    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase">31 Projects</div>
-    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
+    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">31 Projects</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
       <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Before &amp; After</h3>
       <p style="color:rgba(255,255,255,.55);font-size:.78rem;line-height:1.5">Swipe the difference. These are real Georgia homes. →</p>
     </div>
@@ -754,9 +751,9 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
   <div class="seg-card" onclick="showGallery('storm',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
     <img src="/images/website/storm-damaged.jpg" alt="Storm Damage" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%)"></div>
-    <div style="position:absolute;top:14px;left:16px;background:#e05252;color:#fff;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase">⚡ 8 Projects</div>
-    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
+    <div style="position:absolute;top:14px;left:16px;background:#e05252;color:#fff;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">⚡ 8 Projects</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
       <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Storm &amp; Insurance</h3>
       <p style="color:rgba(255,255,255,.55);font-size:.78rem;line-height:1.5">The storm hit. We documented everything. See what $34K looks like. →</p>
     </div>
@@ -764,9 +761,9 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
   <div class="seg-card" onclick="showGallery('gutters',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
     <img src="/images/gutters/65.jpg" alt="Gutters" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%)"></div>
-    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase">13 Projects</div>
-    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
+    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">13 Projects</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
       <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Gutters</h3>
       <p style="color:rgba(255,255,255,.55);font-size:.78rem;line-height:1.5">A failing gutter causes $8K in damage. See what proper installation looks like. →</p>
     </div>
@@ -774,9 +771,9 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
   <div class="seg-card" onclick="showGallery('buddy',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
     <img src="/images/buddy-the-racer/570120547_10236085138605397_8686225910623604905_n.jpg" alt="Buddy the Racer" style="width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%)"></div>
-    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase">🚴 8 Races</div>
-    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
+    <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">🚴 8 Races</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
       <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Buddy the Racer</h3>
       <p style="color:rgba(255,255,255,.55);font-size:.78rem;line-height:1.5">At mile 80, everyone else stopped. This is who builds your roof. →</p>
     </div>
@@ -1091,6 +1088,8 @@ const heroChannels=[
   {img:'/images/website/storm-damaged.jpg',badge:'✓ Insurance-Grade Documentation · Public Adjuster Network',h1:'They Offered $8K.',span:'We Got Them $34K.',sub:"Insurance adjusters work for the insurance company. We work for you. Same damage, better documentation — that's the difference.",cta1:['Get a Second Opinion Free','#upload','btn-g'],cta2:['🚨 404.408.3317','tel:4044083317','btn-o']},
   {img:'/images/website/new-roof-construction-hero.jpg',badge:'✓ New Construction · Spec to Completion · Builder Preferred',h1:'Built Once. Built Right.',span:'Built to Outlast the Mortgage.',sub:'New construction roofing done with the same forensic detail we bring to every job. Spec to completion — no surprises, no callbacks.',cta1:['Start Your Build','#contact','btn-g'],cta2:['See Commercial Work','#commercial','btn-o']},
   {img:'/images/website/gutters-hero.jpg',badge:'✓ Seamless Gutters · Guards · Downspout Routing',h1:'One Clogged Gutter.',span:'Forty Thousand Dollar Foundation Problem.',sub:"Gutters aren't glamorous. Ignored ones are catastrophic. Seamless installation, clean lines, systems that actually drain where they're supposed to.",cta1:['Get a Gutter Quote','#estimator','btn-g'],cta2:['See Gutter Work','#gallery','btn-o']},
+  {img:'/images/website/drywall-painting-hero.jpg',badge:'✓ Interior Restoration · Drywall · Paint · One Call',h1:'The Roof Is Fixed.',span:"Now Let's Make It Look Like It Never Happened.",sub:'Storm damage doesn\'t stop at the shingles. We restore interiors to better-than-before — one contractor, one call, complete solution.',cta1:['See Interior Restoration','#contact','btn-g'],cta2:['Get an Estimate','#estimator','btn-o']},
+  {img:'/images/website/buddy-new-construction-hero-section.png',badge:'✓ 12-Angle Forensic Inspection · Timestamped · Geo-Tagged',h1:'Most Roofs Have Problems Their Owners Don\'t Know About.',span:'Find Yours Before They Find You.',sub:'Insurance-grade documentation. No pressure, no sales pitch — just the truth about your roof.',cta1:['Book My Free Inspection','#estimator','btn-g'],cta2:['See Our Process','#process','btn-o']},
   {img:'/images/website/church-hero-section.jpg',badge:'✓ Houses of Worship · Special Pricing · Georgia-Wide',h1:'Your Congregation Trusts You With This Building.',span:'Trust Us With the Roof.',sub:"No pressure, no oversell — honest assessment and fair pricing for the communities that hold Georgia together.",cta1:['Request a Church Estimate','#contact','btn-g'],cta2:['Call Buddy Direct','tel:4044083317','btn-o']}
 ];
 (function(){
@@ -1156,9 +1155,20 @@ try {
 document.querySelectorAll('.cd').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})});
 
 // ===== TRUST MARQUEE =====
-const trustItems=['BBB A+ Rated','Licensed & Insured','Metro Atlanta & Beyond','100% Referral Driven','24/7 Storm Response','Enterprise-Grade Systems','Endurance Athlete-Led','Documented Every Project','Lifetime Digital Archive','Insurance-Ready Reports','Satellite-Measured Estimates','Forensic Inspections'];
+const trustItems=[
+  {stat:'247',label:'Roofs Completed'},
+  {stat:'98%',label:'5-Star Reviews'},
+  {stat:'$4.2M',label:'Claims Recovered'},
+  {stat:'24/7',label:'Storm Response'},
+  {stat:'BBB A+',label:'Rated'},
+  {stat:'100%',label:'Referral Driven'},
+  {stat:'12+',label:'Angles Documented Per Job'},
+  {stat:'$0',label:'Surprise Charges — Ever'},
+  {stat:'72hr',label:'Avg Insurance Approval'},
+  {stat:'∞',label:'Lifetime Digital Archive'},
+];
 const mt=document.getElementById('mtrack');
-const tHTML=trustItems.map(t=>`<span><span class="dot"></span>${t}</span>`).join('');
+const tHTML=trustItems.map(t=>`<span style="display:inline-flex;align-items:center;gap:6px;padding:0 32px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45)"><span style="color:var(--g);font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:700">${t.stat}</span>${t.label}</span><span style="color:rgba(184,151,90,.3);font-size:.7rem">◆</span>`).join('');
 mt.innerHTML=tHTML+tHTML;
 
 // ===== SERVICE AREAS =====
