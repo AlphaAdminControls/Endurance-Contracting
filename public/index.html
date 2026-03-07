@@ -13,7 +13,7 @@
 <style>
 :root{--g:#B8975A;--gl:#D4B87A;--gd:#8B6E3F;--b:#111;--d:#0A0A0A;--w:#FFF;--e:all .5s cubic-bezier(.16,1,.3,1)}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--d);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:var(--d);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:52px}
 ::selection{background:var(--g);color:var(--b)}
 a{text-decoration:none;color:inherit}img{max-width:100%;display:block}button{cursor:pointer;border:none;font-family:inherit}
 h1,h2,h3,h4{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.03em}
@@ -47,7 +47,7 @@ section{padding:110px 0;position:relative;scroll-margin-top:110px}
 .sec-b{background:var(--b)}.sec-d{background:var(--d)}
 
 /* NAV */
-nav{position:fixed;top:40px;left:0;right:0;z-index:999;padding:18px 0;transition:var(--e)}
+nav{position:fixed;top:40px;left:0;right:0;z-index:999;padding:18px 0;transition:var(--e);background:linear-gradient(to bottom,rgba(0,0,0,.6),transparent)}
 nav.sc{background:rgba(10,10,10,.95);backdrop-filter:blur(24px);border-bottom:1px solid rgba(184,151,90,.08);padding:12px 0;top:40px}
 .ni{display:flex;align-items:center;justify-content:space-between}
 .nlogo{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:var(--g);letter-spacing:.1em;text-transform:uppercase}
@@ -70,13 +70,11 @@ nav.sc{background:rgba(10,10,10,.95);backdrop-filter:blur(24px);border-bottom:1p
 .hsub{color:rgba(255,255,255,.65);font-size:1rem;line-height:1.7;margin-bottom:28px;max-width:520px}
 .hbadge{display:inline-block;background:rgba(184,151,90,.15);border:1px solid rgba(184,151,90,.3);color:var(--g);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:30px;margin-bottom:18px}
 .ha{display:flex;gap:12px;flex-wrap:wrap}
-.hero-tabs{position:absolute;bottom:0;left:0;right:0;z-index:10;display:flex;overflow-x:auto;padding:0 28px;scrollbar-width:none;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);height:52px}
+.hero-tabs{position:fixed;bottom:0;left:0;right:0;z-index:998;display:flex;overflow-x:auto;padding:0 28px;scrollbar-width:none;background:rgba(10,10,10,.96);backdrop-filter:blur(16px);border-top:1px solid rgba(184,151,90,.15);height:52px}
 .hero-tabs::-webkit-scrollbar{display:none}
 .hero-tab{flex-shrink:0;padding:0 20px;height:52px;display:flex;align-items:center;font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5);cursor:pointer;border-top:3px solid transparent;transition:all .3s;white-space:nowrap}
 .hero-tab:hover{color:rgba(255,255,255,.75)}
 .hero-tab.active{color:var(--g);border-top-color:var(--g)}
-.hero-progress{position:absolute;bottom:52px;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:11}
-.hero-progress-bar{height:100%;background:var(--g);width:0%}
 .hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
 .hstat-n{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;color:var(--g)}
 .hstat-l{font-size:.7rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
@@ -335,12 +333,11 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.1) 100%)}
 .hbadge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:60px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.15);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:10px}
 .hsub{font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.6;max-width:540px;font-weight:300;margin-bottom:16px}
-.hero-tabs{position:absolute;bottom:0;left:0;right:0;z-index:10;display:flex;overflow-x:auto;padding:0 28px;scrollbar-width:none;background:rgba(0,0,0,.55);backdrop-filter:blur(8px)}
 .hero-tabs::-webkit-scrollbar{display:none}
 .hero-tab{flex-shrink:0;padding:14px 20px;font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5);cursor:pointer;border-top:3px solid transparent;transition:all .3s;white-space:nowrap}
 .hero-tab:hover{color:rgba(255,255,255,.75)}
 .hero-tab.active{color:var(--g);border-top-color:var(--g)}
-.hero-progress{position:absolute;bottom:49px;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:11}
+.hero-progress{position:fixed;bottom:52px;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:998}
 .hero-progress-bar{height:100%;background:var(--g);width:0%}
 @media(max-width:768px){.hero-tab{font-size:.62rem;padding:12px 12px}.hc{padding:60px 0 0}.ht{font-size:clamp(1.6rem,5vw,2.6rem)}}
 
@@ -393,14 +390,14 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
   <div class="hero-tab" data-idx="6">🔍 Free Inspection</div>
   <div class="hero-tab" data-idx="7">⛪ Church &amp; Worship</div>
 </div>
-<div class="hero-progress" id="heroProgress"><div class="hero-progress-bar" id="heroProgressBar"></div></div>
 </section>
+<div class="hero-progress" id="heroProgress"><div class="hero-progress-bar" id="heroProgressBar"></div></div>
 
 <!-- TRUST MARQUEE -->
 <div style="background:var(--b);border-top:1px solid rgba(184,151,90,.15);border-bottom:1px solid rgba(184,151,90,.15);padding:0;overflow:hidden;position:relative">
   <div style="position:absolute;left:0;top:0;bottom:0;width:60px;background:linear-gradient(to right,var(--b),transparent);z-index:2;pointer-events:none"></div>
   <div style="position:absolute;right:0;top:0;bottom:0;width:60px;background:linear-gradient(to left,var(--b),transparent);z-index:2;pointer-events:none"></div>
-  <div id="mtrack" style="display:flex;gap:0;white-space:nowrap;animation:marquee 28s linear infinite;padding:13px 0"></div>
+  <div id="mtrack" style="display:flex;gap:0;white-space:nowrap;animation:scroll 28s linear infinite;padding:13px 0"></div>
 </div>
 
 <!-- WHY -->
@@ -720,7 +717,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" id="segCards">
 
   <div class="seg-card" onclick="showGallery('residential',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
-    <img src="/images/residential/48.jpg" alt="Residential Roofing" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+    <img src="/images/residential/48.jpg" alt="Residential Roofing" style="width:100%;height:100%;object-fit:cover;transition:transform .6s;pointer-events:none" onmouseover="this.parentElement.querySelector('img').style.transform='scale(1.06)'" onmouseout="this.parentElement.querySelector('img').style.transform='scale(1)'">
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
     <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">42 Projects</div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
@@ -730,7 +727,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
   </div>
 
   <div class="seg-card" onclick="showGallery('commercial',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
-    <img src="/images/commercial/54.jpg" alt="Commercial Roofing" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+    <img src="/images/commercial/54.jpg" alt="Commercial Roofing" style="width:100%;height:100%;object-fit:cover;transition:transform .6s;pointer-events:none" onmouseover="this.parentElement.querySelector('img').style.transform='scale(1.06)'" onmouseout="this.parentElement.querySelector('img').style.transform='scale(1)'">
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
     <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">25 Projects</div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
@@ -740,7 +737,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
   </div>
 
   <div class="seg-card" onclick="showGallery('before-after',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
-    <img src="/images/before-after/50.jpg" alt="Before and After" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+    <img src="/images/before-after/50.jpg" alt="Before and After" style="width:100%;height:100%;object-fit:cover;transition:transform .6s;pointer-events:none" onmouseover="this.parentElement.querySelector('img').style.transform='scale(1.06)'" onmouseout="this.parentElement.querySelector('img').style.transform='scale(1)'">
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
     <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">31 Projects</div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
@@ -750,7 +747,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
   </div>
 
   <div class="seg-card" onclick="showGallery('storm',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
-    <img src="/images/website/storm-damaged.jpg" alt="Storm Damage" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+    <img src="/images/website/storm-damaged.jpg" alt="Storm Damage" style="width:100%;height:100%;object-fit:cover;transition:transform .6s;pointer-events:none" onmouseover="this.parentElement.querySelector('img').style.transform='scale(1.06)'" onmouseout="this.parentElement.querySelector('img').style.transform='scale(1)'">
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
     <div style="position:absolute;top:14px;left:16px;background:#e05252;color:#fff;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">⚡ 8 Projects</div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
@@ -760,7 +757,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
   </div>
 
   <div class="seg-card" onclick="showGallery('gutters',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
-    <img src="/images/gutters/65.jpg" alt="Gutters" style="width:100%;height:100%;object-fit:cover;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+    <img src="/images/gutters/65.jpg" alt="Gutters" style="width:100%;height:100%;object-fit:cover;transition:transform .6s;pointer-events:none" onmouseover="this.parentElement.querySelector('img').style.transform='scale(1.06)'" onmouseout="this.parentElement.querySelector('img').style.transform='scale(1)'">
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
     <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">13 Projects</div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
@@ -770,7 +767,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
   </div>
 
   <div class="seg-card" onclick="showGallery('buddy',this)" style="border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:#111">
-    <img src="/images/buddy-the-racer/570120547_10236085138605397_8686225910623604905_n.jpg" alt="Buddy the Racer" style="width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+    <img src="/images/buddy-the-racer/570120547_10236085138605397_8686225910623604905_n.jpg" alt="Buddy the Racer" style="width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s;pointer-events:none" onmouseover="this.parentElement.querySelector('img').style.transform='scale(1.06)'" onmouseout="this.parentElement.querySelector('img').style.transform='scale(1)'">
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%);pointer-events:none"></div>
     <div style="position:absolute;top:14px;left:16px;background:var(--g);color:#000;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none">🚴 8 Races</div>
     <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;pointer-events:none">
@@ -1105,8 +1102,7 @@ const heroChannels=[
     bg.style.backgroundImage="url('"+ch.img+"')";
     // Swap text
     document.getElementById('heroBadge').textContent=ch.badge;
-    document.getElementById('heroH1').childNodes[0].nodeValue=ch.h1+' ';
-    document.getElementById('heroSpan').textContent=ch.span;
+    document.getElementById('heroH1').innerHTML=ch.h1+'<br><span class="g" id="heroSpan">'+ch.span+'</span>';
     document.getElementById('heroSub').textContent=ch.sub;
     var ctas=document.getElementById('heroCTAs');
     ctas.innerHTML='<a href="'+ch.cta1[1]+'" class="btn '+ch.cta1[2]+'">'+ch.cta1[0]+'</a><a href="'+ch.cta2[1]+'" class="btn '+ch.cta2[2]+'">'+ch.cta2[0]+'</a>';
@@ -1280,7 +1276,7 @@ setTimeout(sP,4000);
 
 // COUNTER ANIMATION
 const cObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){const el=x.target;const target=parseInt(el.dataset.target);let current=0;const step=Math.ceil(target/30);const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer)}el.textContent=current},50);cObs.unobserve(el)}})},{threshold:.5});
-document.querySelectorAll('.counter').forEach(c=>cObs.observe(c));
+document.querySelectorAll('.counter,.hstat-n').forEach(c=>cObs.observe(c));
 
 // VIDEO PLAY
 function playVid(id,btn){const v=document.getElementById(id);if(v.paused){v.play();btn.style.display='none';v.controls=true}else{v.pause();btn.style.display='flex';v.controls=false}}
