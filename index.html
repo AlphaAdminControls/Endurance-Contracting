@@ -47,7 +47,7 @@ section{padding:110px 0;position:relative;scroll-margin-top:110px}
 .sec-b{background:var(--b)}.sec-d{background:var(--d)}
 
 /* NAV */
-nav{position:fixed;top:40px;left:0;right:0;z-index:999;padding:18px 0;transition:var(--e)}
+nav{position:fixed;top:40px;left:0;right:0;z-index:999;padding:18px 0;transition:var(--e);background:linear-gradient(to bottom,rgba(0,0,0,.6),transparent)}
 nav.sc{background:rgba(10,10,10,.95);backdrop-filter:blur(24px);border-bottom:1px solid rgba(184,151,90,.08);padding:12px 0;top:40px}
 .ni{display:flex;align-items:center;justify-content:space-between}
 .nlogo{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:var(--g);letter-spacing:.1em;text-transform:uppercase}
@@ -1102,8 +1102,7 @@ const heroChannels=[
     bg.style.backgroundImage="url('"+ch.img+"')";
     // Swap text
     document.getElementById('heroBadge').textContent=ch.badge;
-    document.getElementById('heroH1').childNodes[0].nodeValue=ch.h1+' ';
-    document.getElementById('heroSpan').textContent=ch.span;
+    document.getElementById('heroH1').innerHTML=ch.h1+'<br><span class="g" id="heroSpan">'+ch.span+'</span>';
     document.getElementById('heroSub').textContent=ch.sub;
     var ctas=document.getElementById('heroCTAs');
     ctas.innerHTML='<a href="'+ch.cta1[1]+'" class="btn '+ch.cta1[2]+'">'+ch.cta1[0]+'</a><a href="'+ch.cta2[1]+'" class="btn '+ch.cta2[2]+'">'+ch.cta2[0]+'</a>';
@@ -1277,7 +1276,7 @@ setTimeout(sP,4000);
 
 // COUNTER ANIMATION
 const cObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){const el=x.target;const target=parseInt(el.dataset.target);let current=0;const step=Math.ceil(target/30);const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer)}el.textContent=current},50);cObs.unobserve(el)}})},{threshold:.5});
-document.querySelectorAll('.counter').forEach(c=>cObs.observe(c));
+document.querySelectorAll('.counter,.hstat-n').forEach(c=>cObs.observe(c));
 
 // VIDEO PLAY
 function playVid(id,btn){const v=document.getElementById(id);if(v.paused){v.play();btn.style.display='none';v.controls=true}else{v.pause();btn.style.display='flex';v.controls=false}}
