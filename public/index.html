@@ -43,7 +43,7 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='htt
 .tag{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--g);margin-bottom:18px}
 .tag::before{content:'';width:40px;height:1.5px;background:linear-gradient(90deg,var(--g),transparent)}
 
-section{padding:110px 0;position:relative}
+section{padding:110px 0;position:relative;scroll-margin-top:110px}
 .sec-b{background:var(--b)}.sec-d{background:var(--d)}
 
 /* NAV */
@@ -61,7 +61,7 @@ nav.sc{background:rgba(10,10,10,.95);backdrop-filter:blur(24px);border-bottom:1p
 .mm.op{display:flex}.mm a{font-family:'Oswald',sans-serif;font-size:2.2rem;color:rgba(255,255,255,.6);letter-spacing:.08em;transition:var(--e)}.mm a:hover{color:var(--g)}
 
 /* HERO — SPLIT SCREEN */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:var(--d)}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:var(--d);overflow:visible}
 .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(184,151,90,.2),transparent);z-index:10}
 
 /* Split panels sit behind content */
@@ -357,7 +357,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 @media(max-width:480px){.ha{flex-direction:column}.ha .btn{width:100%;justify-content:center}.cg{grid-template-columns:1fr}.gg{grid-template-columns:1fr 1fr;gap:8px}.hstats{grid-template-columns:1fr 1fr}}
 
 /* ===== NETFLIX HERO ===== */
-.hero{position:relative;min-height:100vh;overflow:hidden;display:block}
+.hero{position:relative;min-height:100vh;overflow:visible;display:block}
 .hero-channels{position:relative;width:100%;height:100vh;min-height:600px;display:block;overflow:visible}
 .hero-slide{position:absolute;top:0;left:0;right:0;bottom:52px;background-size:cover;background-position:center center;opacity:0;transition:opacity 1.2s cubic-bezier(.4,0,.2,1);display:flex;align-items:flex-start}
 .hero-slide.active{opacity:1;z-index:1}
@@ -813,11 +813,11 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
 <!-- GALLERY -->
 <section class="sec-d" id="gallery"><div class="mx">
-<div style="text-align:center" class="rv"><div class="tag" style="justify-content:center">Our Work</div>
+<div style="text-align:center"><div class="tag" style="justify-content:center">Our Work</div>
 <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);line-height:1">The Scoreboard<br><span class="g">Doesn't Lie.</span></h2>
 <p style="color:rgba(255,255,255,.35);font-size:.95rem;margin-top:12px">42 residential · 25 commercial · 31 before/after · 13 gutters · 8 storm · 8 buddy the racer · 25 team</p>
 </div>
-<div class="gtabs rv" id="gtabs"></div>
+<div class="gtabs" id="gtabs"></div>
 <div class="gg" id="gGrid" style="min-height:200px"></div>
 </div></section>
 
@@ -879,7 +879,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
   <!-- CARD 2: Endurance Contracting — FB business -->
   <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;transition:all .3s;cursor:pointer" onclick="window.open('https://www.facebook.com/profile.php?id=61580465472208','_blank')" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='rgba(184,151,90,.3)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(255,255,255,.08)'">
     <div style="position:relative;aspect-ratio:4/3;background:#111;overflow:hidden">
-      <img src="/images/website/build-day.png" alt="Endurance build day" style="width:100%;height:100%;object-fit:cover;opacity:.85">
+      <img src="/images/buddy-the-racer/570327368_10236085137285364_8989943060156506328_n.jpg" alt="Buddy on the job" style="width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.9">
       <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 50%)"></div>
       <div style="position:absolute;top:12px;right:12px;background:#1877F2;border-radius:8px;padding:4px 10px;font-size:.65rem;font-weight:700;color:white;letter-spacing:.06em">FACEBOOK</div>
       <div style="position:absolute;bottom:12px;left:14px;font-family:'Oswald',sans-serif;font-size:.7rem;color:var(--g);letter-spacing:.1em;text-transform:uppercase">🏠 Endurance Contracting</div>
@@ -1258,9 +1258,16 @@ c.innerHTML=`<img src="${src}" alt="${d.label} - ${f}" loading="${loadStrategy}"
 c.onclick=()=>openLB(src,imgIdx);
 allCards.push(c);g.appendChild(c);imgIdx++})
 })}
-buildGallery();
-// Auto-trigger "All" view on load
-setTimeout(function(){var allBtn=document.querySelector('.gt.ac');if(allBtn)fG('all',allBtn);},100);
+// Run gallery after DOM fully settled
+document.addEventListener('DOMContentLoaded', function() {
+  buildGallery();
+  setTimeout(function(){var allBtn=document.querySelector('.gt.ac');if(allBtn)fG('all',allBtn);},200);
+});
+// Fallback if DOMContentLoaded already fired
+if(document.readyState === 'complete' || document.readyState === 'interactive') {
+  buildGallery();
+  setTimeout(function(){var allBtn=document.querySelector('.gt.ac');if(allBtn)fG('all',allBtn);},200);
+}
 function fG(c,b){document.querySelectorAll('.gt').forEach(t=>t.classList.remove('ac'));b.classList.add('ac');document.querySelectorAll('.gc').forEach(d=>{d.style.display=(c==='all'||d.dataset.c===c)?'':'none'})}
 
 // ===== LIGHTBOX =====
