@@ -1,6 +1,6 @@
 # Endurance Contracting — Migration Status & Known Issues
 
-Last updated: 2026-05-21
+Last updated: 2026-05-21 (updated 3:40pm)
 
 ## Architecture
 - **Framework:** Next.js 14 App Router
@@ -24,46 +24,20 @@ Last updated: 2026-05-21
 | robots.txt | Exists at /robots.txt |
 | City tags on service area map | Alpharetta, Gainesville, Winder, Lawrenceville link to city pages (gold) |
 | Google Maps embed | Fixed — responsive width, 420px min-height |
+| Gallery images (148 photos) | ✅ Verified live — all categories loading: residential 36, commercial 24, before/after 32, gutters 13, storm 8, buddy 6, team 29 |
+| Gallery filter buttons | ✅ Verified live — all category filters working |
+| Estimator multi-step form | ✅ Verified live — Residential/Commercial buttons advance to next step |
+| Videos | ✅ Always worked — play on click |
 
 ---
 
 ## ❌ Broken / Not Working
 
-### 1. ALL images missing on live site
-- **Symptom:** Gallery shows 📷 placeholder icons. Hero section has no background images. Team, process, why-us section images missing.
-- **Root cause:** `public/images/` subdirectories are empty in git — photos were never committed.
-- **Fix:** Copy all photo folders into `public/images/` then run:
-  ```
-  git add public/images/
-  git commit -m "Add image assets"
-  git push origin main
-  ```
-- **Folders that need photos:**
-  - `public/images/residential/`
-  - `public/images/commercial/`
-  - `public/images/before-after/`
-  - `public/images/gutters/`
-  - `public/images/storm/`
-  - `public/images/buddy-the-racer/`
-  - `public/images/team/`
-  - `public/images/website/` ← hero backgrounds + why-us card images
-
-### 2. Estimator buttons may not advance steps
-- **Symptom:** Clicking "Residential" / "Commercial" buttons on the estimator form may not move to step 2.
-- **Root cause:** Suspected z-index conflict from the spinning `::before` pseudo-element on `.est-form`. A z-index fix was deployed (2026-05-21).
-- **Status:** Fix pushed — needs re-verification on live site after Vercel deploys.
-- **If still broken:** Open browser DevTools → Console tab → look for red errors on the estimator page. Report the error text.
-
-### 3. Form submissions (Web3Forms) — unverified
+### 1. Form submissions (Web3Forms) — unverified
 - **Symptom:** Unknown — Buddy hasn't confirmed whether emails arrive.
 - **Forms:** Estimator, Contact form, Brochure download, Damage upload
 - **Access key used:** `2717936d-a141-41f5-b334-fcafee022efe`
 - **Fix/check:** Submit a test form → check `sales@endurancecontracting.com` inbox. Or log in at https://web3forms.com and check the dashboard.
-
-### 4. Videos not loading
-- **Symptom:** `public/videos/` directory is empty in git.
-- **Root cause:** Same as images — never committed.
-- **Fix:** Copy video files into `public/videos/` and push to git.
 
 ---
 
