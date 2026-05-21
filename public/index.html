@@ -469,6 +469,13 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 
 @media(max-width:900px){.why-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:600px){.why-grid{grid-template-columns:1fr!important}.comp-split{grid-template-columns:1fr!important}.traps-grid{grid-template-columns:1fr!important}}
+select option{background:#1a1a1a;color:#fff}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,28px)}to{opacity:1;transform:translate(-50%,0)}}
+.end-toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(12,12,12,.98);backdrop-filter:blur(24px);border:1px solid rgba(184,151,90,.35);border-radius:18px;padding:24px 32px 20px;max-width:460px;width:92%;box-shadow:0 28px 80px rgba(0,0,0,.7);animation:toastIn .45s cubic-bezier(.16,1,.3,1) both;text-align:center}
+.end-toast h3{font-family:'Oswald',sans-serif;font-size:1.05rem;color:#B8975A;letter-spacing:.08em;text-transform:uppercase;margin:8px 0 6px}
+.end-toast p{color:rgba(255,255,255,.6);font-size:.87rem;line-height:1.55}
+.end-toast .t-icon{font-size:1.9rem}
+.end-toast .t-btn{margin-top:14px;background:rgba(184,151,90,.12);border:1px solid rgba(184,151,90,.3);color:#B8975A;border-radius:8px;padding:7px 22px;font-size:.8rem;cursor:pointer;font-family:inherit;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -992,7 +999,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <input type="hidden" name="access_key" value="f2dc86a1-6dfe-4aa1-a78b-ab275e915707">
 <input type="hidden" name="subject" value="Storm Damage Photos — Endurance Contracting">
 <input type="hidden" name="from_name" value="Endurance Contracting Storm Report">
-<input type="hidden" name="redirect" value="https://www.endurancecontracting.com/?submitted=damage">
+<input type="hidden" name="redirect" value="https://www.endurancecontracting.com/?submitted=damage#upload">
 <input type="file" name="attachment" id="fI" multiple accept="image/*" style="display:none" onchange="hF(this.files)">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
 <div><label class="fl">Name</label><input type="text" name="name" class="fi" placeholder="Your name" id="uN"></div>
@@ -1063,12 +1070,12 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <input type="hidden" name="access_key" value="e0ea5e29-3caa-451a-b513-f6afa9ed68f9">
 <input type="hidden" name="subject" value="Playbook Download — Endurance Contracting">
 <input type="hidden" name="from_name" value="Endurance Contracting Playbook">
-<input type="hidden" name="redirect" value="https://www.endurancecontracting.com/?submitted=playbook">
+<input type="hidden" name="redirect" value="https://www.endurancecontracting.com/?submitted=playbook#brochure">
 <div><label class="fl">First Name</label><input type="text" name="first_name" class="fi" placeholder="John" id="bF"></div>
 <div><label class="fl">Last Name</label><input type="text" name="last_name" class="fi" placeholder="Doe" id="bL"></div>
 <div><label class="fl">Email</label><input type="email" name="email" class="fi" placeholder="john@email.com" id="bE"></div>
 <div><label class="fl">Phone</label><input type="tel" name="phone" class="fi" placeholder="(404) 555-1234" id="bP"></div>
-<div class="fw"><label class="fl">Biggest Concern</label><select name="biggest_concern" class="fi" id="bC"><option value="">Select</option><option>Storm season prep</option><option>Existing damage</option><option>Roof aging / replacement</option><option>Insurance claims</option><option>Finding trustworthy contractor</option><option>Commercial roofing</option></select></div>
+<div class="fw"><label class="fl">Biggest Concern</label><select name="biggest_concern" class="fi" id="bC" onchange="var m={'Storm season prep':'#storm','Existing damage':'#upload','Roof aging / replacement':'#estimator','Insurance claims':'#storm','Finding trustworthy contractor':'#contact','Commercial roofing':'#commercial'};var t=m[this.value];if(t)document.querySelector(t).scrollIntoView({behavior:'smooth'})"><option value="">Select</option><option>Storm season prep</option><option>Existing damage</option><option>Roof aging / replacement</option><option>Insurance claims</option><option>Finding trustworthy contractor</option><option>Commercial roofing</option></select></div>
 <div class="fw"><button type="submit" class="btn btn-g" style="width:100%;justify-content:center">📥 Download Free Playbook</button></div>
 </form></div>
 </div></div>
@@ -1124,7 +1131,7 @@ select.fi{appearance:none;cursor:pointer}textarea.fi{resize:vertical;min-height:
 <input type="hidden" name="access_key" value="90f2e02e-0877-44e1-9c03-8e3ed9b02ce3">
 <input type="hidden" name="subject" value="New Lead — Endurance Contracting">
 <input type="hidden" name="from_name" value="Endurance Contracting Website">
-<input type="hidden" name="redirect" value="https://www.endurancecontracting.com/?submitted=contact">
+<input type="hidden" name="redirect" value="https://www.endurancecontracting.com/?submitted=contact#contact">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
 <div><label class="fl">First Name</label><input type="text" name="first_name" class="fi" required id="c1" placeholder="John"></div>
 <div><label class="fl">Last Name</label><input type="text" name="last_name" class="fi" required id="c2" placeholder="Doe"></div>
@@ -1314,7 +1321,7 @@ function navLB(d){lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length;document.getElemen
 document.addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('active'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')navLB(-1);if(e.key==='ArrowRight')navLB(1)});
 
 // ===== UPLOAD =====
-let uFiles=[];
+var uFiles=[];
 function hF(f){Array.from(f).slice(0,10-uFiles.length).forEach(x=>{if(!x.type.startsWith('image/')||x.size>10485760)return;uFiles.push(x);const r=new FileReader();r.onload=e=>{const t=document.createElement('div');t.className='upt';t.innerHTML=`<img src="${e.target.result}"><button class="rb" onclick="rU(this)">✕</button>`;document.getElementById('uPv').appendChild(t)};r.readAsDataURL(x)});if(uFiles.length)document.getElementById('uForm').style.display='block'}
 function rU(b){const i=[...b.parentElement.parentElement.children].indexOf(b.parentElement);uFiles.splice(i,1);b.parentElement.remove();if(!uFiles.length)document.getElementById('uForm').style.display='none'}
 function sU(){tA({name:document.getElementById('uN').value,phone:document.getElementById('uP').value,desc:document.getElementById('uD').value,photos:uFiles.length,src:'damage-upload'});alert('✓ Photos submitted! Buddy will review and reach out.')}
@@ -1327,6 +1334,14 @@ uz.addEventListener('drop',e=>{e.preventDefault();uz.style.borderColor='';uz.sty
 function sB(){tA({fn:document.getElementById('bF').value,ln:document.getElementById('bL').value,email:document.getElementById('bE').value,phone:document.getElementById('bP').value,concern:document.getElementById('bC').value,src:'playbook'});alert('✓ Playbook on its way!')}
 function sC(e){e.preventDefault();tA({fn:document.getElementById('c1').value,ln:document.getElementById('c2').value,phone:document.getElementById('c3').value,email:document.getElementById('c4').value,type:document.getElementById('c5').value,timeline:document.getElementById('c6').value,address:document.getElementById('c7').value,msg:document.getElementById('c8').value,src:'contact'});alert('✓ Team Endurance will reach out within 24 hours.');e.target.reset()}
 function tA(d){d.ts=new Date().toISOString();console.log('🔔 ENDURANCE LEAD:',d)}
+function showToast(title,body,type){
+var ex=document.getElementById('endToast');if(ex)ex.remove();
+var t=document.createElement('div');t.id='endToast';t.className='end-toast';
+var icon=type==='error'?'⚠️':'✅';
+t.innerHTML='<div class="t-icon">'+icon+'</div><h3>'+title+'</h3><p>'+body+'</p><button class="t-btn" onclick="document.getElementById(\"endToast\").remove()">Got It →</button>';
+document.body.appendChild(t);
+setTimeout(function(){if(document.getElementById('endToast'))document.getElementById('endToast').remove();},12000);
+}
 
 // ===== FAQ =====
 const faqs=[['How long does a typical roof take?','Most residential: 1-3 days. We provide exact timelines during your estimate and keep you updated with automated daily reports.'],['Do you handle insurance claims?','We provide insurance-grade documentation. Timestamped, photo-documented reports have helped turn denied claims into five-figure approvals. We also connect you with public adjusters.'],['Where in Georgia do you work?','All of Metro Atlanta and beyond: Alpharetta, Roswell, Smyrna, Cumming, Buford, Gainesville, Winder, Athens, Lawrenceville, Monroe, Lilburn, Snellville, Stone Mountain, Decatur, Covington, Stockbridge, Newnan, Union City, College Park, East Point, Douglasville, Powder Springs.'],['What materials do you use?','Top manufacturers with honest pros/cons. Estimates list exact SKUs. We install what makes sense for your roof, not what pads our margin.'],['Do you offer warranties?','Craftsmanship warranty in writing + manufacturer warranties. Everything archived permanently in the cloud. One call = complete project history.'],['How does the estimate process work?','Use our built-in estimator for a quick ballpark, or schedule a free documented inspection for a detailed line-item quote with exact measurements, materials, labor, permits, and disposal.'],['Do you do gutters?','Yes — seamless gutter installation, gutter guards, repairs, and downspout routing. Same documentation standards as our roofing work.'],['Do you do drywall, painting, and general repairs?','Yes. Buddy is a licensed general contractor. We handle drywall repair, interior and exterior painting, storm damage restoration, and other home repairs. One contractor for everything.'],['Are there programs to help pay for my roof?','Yes — several Georgia programs offer $10K-$50K in assistance. USDA Section 504, Gwinnett County Housing Rehab, FHA 203(k) loans, and more. Ask Lia or call us for details.'],['What makes you different from other roofers?','Enterprise-grade project management, 12+ angle photo documentation, insurance-ready estimates, lifetime digital archive, 24/7 storm response, and annual courtesy inspections. We run like a tech company that happens to build roofs.']]; 
@@ -1377,7 +1392,7 @@ document.querySelectorAll('.counter').forEach(c=>cObs.observe(c));
 function playVid(id,btn){const v=document.getElementById(id);if(v.paused){v.play();btn.style.display='none';v.controls=true}else{v.pause();btn.style.display='flex';v.controls=false}}
 
 // ESTIMATOR MULTI-STEP
-let estData={};
+var estData={};
 function estNext(step,val){
 estData['step'+step]=val;
 document.getElementById('estS'+step).style.display='none';
@@ -1405,8 +1420,19 @@ fd.append('name',estData.name);
 fd.append('phone',estData.phone);
 fd.append('email',estData.email||'');
 fd.append('address',estData.address||'');
-fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).catch(function(){});
+fetch('https://api.web3forms.com/submit',{method:'POST',body:fd})
+.then(function(r){if(!r.ok)showToast('Heads Up','Estimate logged — there was a network hiccup. Buddy will still follow up, or call 404.408.3317.','error')})
+.catch(function(){showToast('Heads Up','Estimate logged — there was a network hiccup. Buddy will still follow up, or call 404.408.3317.','error')});
 }
+// ===== SUBMISSION CONFIRMATIONS =====
+(function(){
+var p=new URLSearchParams(window.location.search),s=p.get('submitted');
+if(!s)return;
+if(s==='contact')showToast('Message Received!','Team Endurance will reach out within 24 hours. For emergencies call 404.408.3317.','success');
+else if(s==='playbook')showToast('Playbook Request Sent!','Buddy will email your Roofing Playbook within 24 hours — check your inbox (and spam folder).','success');
+else if(s==='damage')showToast('Photos Submitted!','Buddy reviews every submission personally and will reach out within 24 hours.','success');
+history.replaceState(null,'',window.location.pathname+(window.location.hash||''));
+})();
 </script>
 </body>
 </html>
