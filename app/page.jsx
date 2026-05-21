@@ -363,7 +363,7 @@ export default function HomePage() {
             <h2 style={{fontSize:'clamp(2rem,4.5vw,3.2rem)',lineHeight:'1'}}>Serving All of <span className="g">Metro Atlanta &amp; Beyond.</span></h2>
           </div>
           <div className="map-container rv" style={{marginTop:'24px'}}>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d425500!2d-84.15!3d33.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus" loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Endurance Contracting Service Area" allowFullScreen />
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d425500!2d-84.15!3d33.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus" width="100%" style={{border:'0',borderRadius:'12px',minHeight:'420px',display:'block'}} loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Endurance Contracting Service Area" allowFullScreen />
           </div>
           <div className="area-tags rv" id="areaTags" />
         </div>
