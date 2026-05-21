@@ -91,10 +91,11 @@ nav.sc{background:rgba(10,10,10,.95);backdrop-filter:blur(24px);border-bottom:1p
 
 /* ESTIMATOR */
 .est-section{position:relative;overflow:hidden}
-.est-section::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,151,90,.06),transparent 50%,rgba(184,151,90,.03))}
+.est-section::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,151,90,.06),transparent 50%,rgba(184,151,90,.03));pointer-events:none}
 .est-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
 .est-form{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:32px;position:relative;overflow:hidden}
-.est-form::before{content:'';position:absolute;inset:-2px;border-radius:22px;background:conic-gradient(from 0deg,var(--g),transparent,var(--g),transparent,var(--g));opacity:.12;animation:spin 8s linear infinite}
+.est-form::before{content:'';position:absolute;inset:-2px;border-radius:22px;background:conic-gradient(from 0deg,var(--g),transparent,var(--g),transparent,var(--g));opacity:.12;animation:spin 8s linear infinite;pointer-events:none;z-index:0}
+.est-form .est-steps,.est-form>div{position:relative;z-index:1}
 .est-steps{display:flex;gap:8px;margin-bottom:20px}.est-step{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.06);transition:var(--e)}.est-step.active{background:var(--g)}
 .est-result{text-align:center;padding:28px;border-radius:16px;background:rgba(184,151,90,.05);border:1px solid rgba(184,151,90,.15)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -217,7 +218,9 @@ select option{background:#1a1a1a;color:#fff}
 
 /* SERVICE AREA MAP */
 .area-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.area-tag{padding:8px 16px;border-radius:60px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);font-size:.78rem;color:rgba(255,255,255,.45);transition:var(--e);font-weight:500}
+.area-tag{display:inline-block;padding:6px 16px;border-radius:60px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:.8rem;color:rgba(255,255,255,.45);margin:4px;text-decoration:none}
+a.area-tag{color:var(--g);border-color:rgba(184,151,90,.25);background:rgba(184,151,90,.06)}
+a.area-tag:hover{background:var(--g);color:var(--b);border-color:var(--g)}
 .area-tag:hover{border-color:rgba(184,151,90,.3);color:var(--g);background:rgba(184,151,90,.06)}
 
 /* CONTACT */

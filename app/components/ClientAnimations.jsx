@@ -39,9 +39,27 @@ export default function ClientAnimations() {
     }
 
     // SERVICE AREAS
-    const areas = ['Alpharetta','Roswell','Smyrna','Cumming','Buford','Gainesville','Winder','Athens','Lawrenceville','Monroe','Lilburn','Snellville','Stone Mountain','Decatur','Covington','Stockbridge','Newnan','Union City','College Park','East Point','Douglasville','Powder Springs'];
+    const areas = [
+      {name:'Alpharetta',slug:'alpharetta'},{name:'Roswell',slug:null},{name:'Smyrna',slug:null},
+      {name:'Cumming',slug:null},{name:'Buford',slug:null},{name:'Gainesville',slug:'gainesville'},
+      {name:'Winder',slug:'winder'},{name:'Athens',slug:null},{name:'Lawrenceville',slug:'lawrenceville'},
+      {name:'Monroe',slug:null},{name:'Lilburn',slug:null},{name:'Snellville',slug:null},
+      {name:'Stone Mountain',slug:null},{name:'Decatur',slug:null},{name:'Covington',slug:null},
+      {name:'Stockbridge',slug:null},{name:'Newnan',slug:null},{name:'Union City',slug:null},
+      {name:'College Park',slug:null},{name:'East Point',slug:null},{name:'Douglasville',slug:null},
+      {name:'Powder Springs',slug:null},
+    ];
     const at = document.getElementById('areaTags');
-    if (at) { at.innerHTML = ''; areas.forEach(a => { const s = document.createElement('span'); s.className = 'area-tag'; s.textContent = a; at.appendChild(s); }); }
+    if (at) {
+      at.innerHTML = '';
+      areas.forEach(a => {
+        const el = document.createElement(a.slug ? 'a' : 'span');
+        el.className = 'area-tag';
+        el.textContent = a.name;
+        if (a.slug) el.href = '/' + a.slug;
+        at.appendChild(el);
+      });
+    }
 
     // COUNTER ANIMATION
     const cObs = new IntersectionObserver(e => {
