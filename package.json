@@ -1,0 +1,27 @@
+{
+  "name": "endurance-contracting",
+  "version": "1.0.0",
+  "description": "Endurance Contracting - Elite Roofing Website for Metro Atlanta. HTML/CSS/JS, deployed via Vercel.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eddy1967/Endurance-Contracting.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Eddy1967/Endurance-Contracting/issues"
+  },
+  "homepage": "https://github.com/Eddy1967/Endurance-Contracting#readme",
+  "dependencies": {
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
