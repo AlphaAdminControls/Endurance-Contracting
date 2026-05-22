@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import HeroChannels from './components/HeroChannels';
 import Estimator from './components/Estimator';
 import Gallery from './components/Gallery';
@@ -254,6 +255,11 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+          <div className="blog-links rv" style={{maxWidth:'620px',margin:'0 auto'}}>
+            <h3>In-Depth Homeowner Guides</h3>
+            <Link href="/blog/roof-replacement-cost-georgia">Roof Replacement Cost in Georgia: The 2026 Guide Nobody Else Will Give You →</Link>
+            <Link href="/blog/storm-damage-roof-what-to-do">Storm Hit Your Roof? What to Do in the First 48 Hours →</Link>
           </div>
         </div>
       </section>

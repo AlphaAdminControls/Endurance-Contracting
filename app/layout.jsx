@@ -7,6 +7,7 @@ export const metadata = {
   description: 'BBB A+ Rated roofing contractor serving Metro Atlanta. Storm damage, residential, commercial, gutters. 12-angle forensic inspections, insurance-grade documentation. Call 404.408.3317.',
   metadataBase: new URL('https://www.endurancecontracting.com'),
   alternates: { canonical: '/' },
+  verification: { google: 'bDYuLbM92khCWONj-2FTgUHUtNqattQJAJTuaoWe97U' },
   openGraph: {
     title: 'Endurance Contracting | Elite Roofing — Metro Atlanta',
     description: 'BBB A+ Rated roofing contractor serving Metro Atlanta.',
