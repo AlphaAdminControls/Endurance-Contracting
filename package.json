@@ -10,15 +10,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Eddy1967/Endurance-Contracting.git"
+    "url": "git+https://github.com/AlphaAdminControls/Endurance-Contracting.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/Eddy1967/Endurance-Contracting/issues"
+    "url": "https://github.com/AlphaAdminControls/Endurance-Contracting/issues"
   },
-  "homepage": "https://github.com/Eddy1967/Endurance-Contracting#readme",
+  "homepage": "https://github.com/AlphaAdminControls/Endurance-Contracting#readme",
   "dependencies": {
     "next": "^14.2.35",
     "react": "^18.3.1",

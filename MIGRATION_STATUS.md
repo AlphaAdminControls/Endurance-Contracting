@@ -5,7 +5,7 @@ Last updated: 2026-05-21 (updated 3:40pm)
 ## Architecture
 - **Framework:** Next.js 14 App Router
 - **Deploy:** Vercel auto-deploy from `main` branch
-- **Repo:** https://github.com/Eddy1967/Endurance-Contracting
+- **Repo:** https://github.com/AlphaAdminControls/Endurance-Contracting
 - **Live site:** https://www.endurancecontracting.com
 
 ---
